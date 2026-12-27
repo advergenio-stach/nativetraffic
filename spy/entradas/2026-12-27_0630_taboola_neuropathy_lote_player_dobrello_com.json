@@ -1,0 +1,163 @@
+{
+  "data_coleta": "2026-12-27",
+  "nicho": "neuropathy",
+  "tipo": "lote_player",
+  "lander_domain": "dobrello.com",
+  "status": "lancando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "AdsKeeper",
+    "Mgid",
+    "Taboola"
+  ],
+  "n_anuncios": 8,
+  "n_headlines": 5,
+  "headlines": [
+    "Specjalista zdradza najszybszy sposób na ulgę dla stóp przy neuropatii",
+    "Neuropatia: to nie brak witaminy B. Poznaj prawdziwego wroga (przestań to robić)",
+    "Drętwienie stóp po 60-tce? To nie brak witaminy B",
+    "Neurolog prosi osoby po 60-tce z neuropatią: nie róbcie tego",
+    "Walczysz z neuropatią? To nowe urządzenie zaskoczyło lekarzy"
+  ],
+  "max_gravity": 185,
+  "gravity_por_rede": {
+    "adskeeper": {
+      "network": "AdsKeeper",
+      "gravity": 165,
+      "ad_id": "5788053253",
+      "last_seen": "2026-12-26"
+    },
+    "mgid": {
+      "network": "Mgid",
+      "gravity": 137,
+      "ad_id": "5783375864",
+      "last_seen": "2026-12-24"
+    },
+    "taboola": {
+      "network": "Taboola",
+      "gravity": 185,
+      "ad_id": "5784936772",
+      "last_seen": "2026-12-25"
+    }
+  },
+  "first_seen": "2026-12-18",
+  "last_seen": "2026-12-26",
+  "movimentos": {
+    "lancando": [
+      "5788053253",
+      "5786549546",
+      "5785482399",
+      "5784936772",
+      "5783375864",
+      "5782238426"
+    ],
+    "parado": [
+      "5768546960",
+      "5766624778"
+    ]
+  },
+  "dominios_ligados": [
+    "adskeeper.co.uk",
+    "agewelljournal.com",
+    "bacanomart.com",
+    "dailywellpress.com",
+    "doutornature.com",
+    "thejornalwest.com"
+  ],
+  "funil": {
+    "status": "lido",
+    "resumo": "https://dobrello.com/ (HTTP 200, curl, 25/12): loja polonesa «Dobrello | Innowacyjne produkty i płatność za pobraniem». 1 cartão novo a 0 em neuropathy (5785482399 «Drętwienie stóp po 60-tce? To nie brak witaminy B»). Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5784936772",
+      "network": "Taboola",
+      "gravity": 185,
+      "headline": "Neurolog prosi osoby po 60-tce z neuropatią: nie róbcie tego",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-25",
+      "movimento": "lancando",
+      "angle_id": "NEURO-A4",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_fronda_pl_2026_12_24_4f1af91a.jpg"
+    },
+    {
+      "ad_id": "5788053253",
+      "network": "AdsKeeper",
+      "gravity": 165,
+      "headline": "Specjalista zdradza najszybszy sposób na ulgę dla stóp przy neuropatii",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_fastpic_org_2026_12_25_354f347c.webp"
+    },
+    {
+      "ad_id": "5783375864",
+      "network": "Mgid",
+      "gravity": 137,
+      "headline": "Walczysz z neuropatią? To nowe urządzenie zaskoczyło lekarzy",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/mgid_brevenews_com_2026_12_23_ec7fa7fe.webp"
+    },
+    {
+      "ad_id": "5786549546",
+      "network": "Mgid",
+      "gravity": 122,
+      "headline": "Neuropatia: to nie brak witaminy B. Poznaj prawdziwego wroga (przestań to robić)",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/mgid_wawasanews_com_2026_12_24_37f6a5bb.webp"
+    },
+    {
+      "ad_id": "5782238426",
+      "network": "Taboola",
+      "gravity": 102,
+      "headline": "Drętwienie stóp po 60-tce? To nie brak witaminy B",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_fronda_pl_2026_12_23_e7409f96.jpg"
+    },
+    {
+      "ad_id": "5766624778",
+      "network": "Mgid",
+      "gravity": 90,
+      "headline": "Neuropatia: to nie brak witaminy B. Poznaj prawdziwego wroga (przestań to robić)",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-19",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/mgid_klikhijau_com_2026_12_18_a2ef3b9a.webp"
+    },
+    {
+      "ad_id": "5785482399",
+      "network": "Mgid",
+      "gravity": 43,
+      "headline": "Drętwienie stóp po 60-tce? To nie brak witaminy B",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/mgid_perpusku_com_2026_12_24_8b613e53.webp"
+    },
+    {
+      "ad_id": "5768546960",
+      "network": "Mgid",
+      "gravity": 36,
+      "headline": "Neuropatia: to nie brak witaminy B. Poznaj prawdziwego wroga (przestań to robić)",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-20",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/mgid_barta1_com_2026_12_19_0fb7b533.webp"
+    }
+  ],
+  "diff_desde_ontem": "n anúncios agora 8."
+}

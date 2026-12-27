@@ -1,0 +1,54 @@
+{
+  "data_coleta": "2026-12-27",
+  "nicho": "neuropathy",
+  "tipo": "lote_player",
+  "lander_domain": "viveremeglio.net",
+  "status": "lancando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Taboola"
+  ],
+  "n_anuncios": 1,
+  "n_headlines": 1,
+  "headlines": [
+    "Neuropatia ai piedi? Questo segnale non va ignorato"
+  ],
+  "max_gravity": 45,
+  "gravity_por_rede": {
+    "taboola": {
+      "network": "Taboola",
+      "gravity": 45,
+      "ad_id": "5784402186",
+      "last_seen": "2026-12-26"
+    }
+  },
+  "first_seen": "2026-12-24",
+  "last_seen": "2026-12-26",
+  "movimentos": {
+    "lancando": [
+      "5784402186"
+    ]
+  },
+  "dominios_ligados": [
+    "footenergy-lov-ob-adv-lof.lovable.app"
+  ],
+  "funil": {
+    "status": "lido",
+    "resumo": "https://viveremeglio.net/ (HTTP 200, curl, 27/12): página «Vivere Meglio — SCOPRI LE MIGLIORI OFFERTE ONLINE» (vitrine de ofertas, atualizada em 27/12/2026), sem texto de neuropatia na raiz. Não estava no master nem nos players. Player novo em neuropathy: Taboola IT 5784402186 «Neuropatia ai piedi? Questo segnale non va ignorato» 45 / 130 (first_seen 24/12). Lançando. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5784402186",
+      "network": "Taboola",
+      "gravity": 45,
+      "headline": "Neuropatia ai piedi? Questo segnale non va ignorato",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_ilgiornale_it_2026_12_24_1ea4850e.png"
+    }
+  ],
+  "diff_desde_ontem": "Player novo na coleta de 2026-12-27."
+}

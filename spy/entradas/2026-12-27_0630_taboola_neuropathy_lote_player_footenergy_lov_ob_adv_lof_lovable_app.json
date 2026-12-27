@@ -1,0 +1,54 @@
+{
+  "data_coleta": "2026-12-27",
+  "nicho": "neuropathy",
+  "tipo": "lote_player",
+  "lander_domain": "footenergy-lov-ob-adv-lof.lovable.app",
+  "status": "volumando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Taboola"
+  ],
+  "n_anuncios": 1,
+  "n_headlines": 1,
+  "headlines": [
+    "Neuropatia ai piedi? Questo segnale non va ignorato"
+  ],
+  "max_gravity": 189,
+  "gravity_por_rede": {
+    "taboola": {
+      "network": "Taboola",
+      "gravity": 189,
+      "ad_id": "5528625765",
+      "last_seen": "2026-12-25"
+    }
+  },
+  "first_seen": "2026-10-17",
+  "last_seen": "2026-12-25",
+  "movimentos": {
+    "volumando": [
+      "5528625765"
+    ]
+  },
+  "dominios_ligados": [
+    "viveremeglio.net"
+  ],
+  "funil": {
+    "status": "lido",
+    "resumo": "https://footenergy-lov-ob-adv-lof.lovable.app/ (HTTP 200, curl, 27/12): advertorial em italiano «Neuropatia a piedi e gambe: la mia storia – Vivere Meglio», com links para viveremeglio.net (condições, disclaimer, privacidade) e CTA para link.offerte2019.space. Não estava no master nem nos players. Player novo em neuropathy: Taboola IT 5528625765 «Neuropatia ai piedi? Questo segnale non va ignorato» 189 / 425 (first_seen 17/10). Volumando. Mesma headline de viveremeglio.net 5784402186. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5528625765",
+      "network": "Taboola",
+      "gravity": 189,
+      "headline": "Neuropatia ai piedi? Questo segnale non va ignorato",
+      "first_seen": "2026-10-17",
+      "last_seen": "2026-12-25",
+      "movimento": "volumando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_courierpress_com_2026_10_17_8134f410.png"
+    }
+  ],
+  "diff_desde_ontem": "Player novo na coleta de 2026-12-27."
+}
