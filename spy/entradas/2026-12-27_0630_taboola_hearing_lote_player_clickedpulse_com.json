@@ -1,0 +1,65 @@
+{
+  "data_coleta": "2026-12-27",
+  "nicho": "hearing",
+  "tipo": "lote_player",
+  "lander_domain": "clickedpulse.com",
+  "status": "lancando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Taboola"
+  ],
+  "n_anuncios": 2,
+  "n_headlines": 2,
+  "headlines": [
+    "Garantía y periodo de prueba de audífonos discretos",
+    "Carga diaria en audífonos recargables casi invisibles"
+  ],
+  "max_gravity": 0,
+  "gravity_por_rede": {
+    "taboola": {
+      "network": "Taboola",
+      "gravity": 0,
+      "ad_id": "5793686270",
+      "last_seen": "2026-12-26"
+    }
+  },
+  "first_seen": "2026-12-26",
+  "last_seen": "2026-12-26",
+  "movimentos": {
+    "lancando": [
+      "5793686270",
+      "5795002476"
+    ]
+  },
+  "dominios_ligados": [],
+  "funil": {
+    "status": "lido",
+    "resumo": "https://clickedpulse.com/ (HTTP 200, redireciona para /en, curl, 27/12): portal de conteúdo genérico (Lifestyle, Education & Career, Tech & Auto), sem artigo de audição na raiz. Não estava no master nem nos players. Player novo em hearing pelas headlines: 2 anúncios Taboola a 0, first_seen 26/12: 5793686270 «Garantía y periodo de prueba de audífonos discretos» (TR,ES) e 5795002476 «Carga diaria en audífonos recargables casi invisibles» (TR). Lançando. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5793686270",
+      "network": "Taboola",
+      "gravity": 0,
+      "headline": "Garantía y periodo de prueba de audífonos discretos",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "HEAR-A5",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_posta_com_tr_2026_12_26_0cc6eb94.png"
+    },
+    {
+      "ad_id": "5795002476",
+      "network": "Taboola",
+      "gravity": 0,
+      "headline": "Carga diaria en audífonos recargables casi invisibles",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "HEAR-A5",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_ensonhaber_com_2026_12_26_f9e535da.png"
+    }
+  ],
+  "diff_desde_ontem": "Player novo na coleta de 2026-12-27."
+}
