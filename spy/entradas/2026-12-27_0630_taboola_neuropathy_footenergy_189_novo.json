@@ -1,0 +1,33 @@
+{
+  "data_coleta": "2026-12-27",
+  "nicho": "neuropathy",
+  "tipo": "achado",
+  "prioridade": "teste_promissor",
+  "visao": "G",
+  "ad_id": "5528625765",
+  "ad_url": "https://native.anstrex.com/creative/panel/5528625765",
+  "rede": "Taboola",
+  "rede_slug": "taboola",
+  "headline": "Neuropatia ai piedi? Questo segnale non va ignorato",
+  "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_courierpress_com_2026_10_17_8134f410.png",
+  "lander_domain": "footenergy-lov-ob-adv-lof.lovable.app",
+  "gravity": 189,
+  "ad_strength": 425,
+  "first_seen": "2026-10-17",
+  "last_seen": "2026-12-25",
+  "dias_entre_primeira_e_ultima": 69,
+  "idioma_inferido": "",
+  "geo_hint": "IT",
+  "tags": "",
+  "search_term": "neuropathy (Translated Text)",
+  "angle_id": "NEURO-OUTRO",
+  "movimento": "volumando",
+  "por_que": "Taboola IT «Neuropatia ai piedi? Questo segnale non va ignorato» 189 / 425. Player novo (advertorial «Vivere Meglio»).",
+  "n_anuncios_do_player": 1,
+  "n_headlines_do_player": 1,
+  "gravity_hoje": 189,
+  "ad_strength_hoje": 425,
+  "leituras": {
+    "2026-12-27": "189/425"
+  }
+}
