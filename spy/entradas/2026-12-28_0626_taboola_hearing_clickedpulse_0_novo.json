@@ -1,0 +1,33 @@
+{
+  "data_coleta": "2026-12-28",
+  "nicho": "hearing",
+  "tipo": "achado",
+  "prioridade": "teste_promissor",
+  "visao": "C+F",
+  "ad_id": "5797530443",
+  "ad_url": "https://native.anstrex.com/creative/panel/5797530443",
+  "rede": "Taboola",
+  "rede_slug": "taboola",
+  "headline": "Qué esperar de una prueba de audición",
+  "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_usatoday_com_2026_12_27_9e6b2642.jpg",
+  "lander_domain": "clickedpulse.com",
+  "gravity": 0,
+  "ad_strength": 0,
+  "first_seen": "2026-12-27",
+  "last_seen": "2026-12-27",
+  "dias_entre_primeira_e_ultima": "",
+  "idioma_inferido": "es",
+  "geo_hint": "ES",
+  "tags": "",
+  "search_term": "hearing (Translated Text)",
+  "angle_id": "HEAR-OUTRO",
+  "movimento": "lancando",
+  "por_que": "Taboola ES «Qué esperar de una prueba de audición» 0 / 0. Player novo de 27/12; anúncio novo.",
+  "n_anuncios_do_player": 3,
+  "n_headlines_do_player": 3,
+  "gravity_hoje": 0,
+  "ad_strength_hoje": 0,
+  "leituras": {
+    "2026-12-28": "0/0"
+  }
+}
