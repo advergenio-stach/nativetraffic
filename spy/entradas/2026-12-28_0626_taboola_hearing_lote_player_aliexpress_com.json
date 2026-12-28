@@ -1,0 +1,52 @@
+{
+  "data_coleta": "2026-12-28",
+  "nicho": "hearing",
+  "tipo": "lote_player",
+  "lander_domain": "aliexpress.com",
+  "status": "lancando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Taboola"
+  ],
+  "n_anuncios": 1,
+  "n_headlines": 1,
+  "headlines": [
+    "16チャンネル高品質Bluetooth補聴器、難聴用充電式、インテリジェントノイズキャンセリング機能付き補聴器（Audifonos）"
+  ],
+  "max_gravity": 0,
+  "gravity_por_rede": {
+    "taboola": {
+      "network": "Taboola",
+      "gravity": 0,
+      "ad_id": "5796192332",
+      "last_seen": "2026-12-27"
+    }
+  },
+  "first_seen": "2026-12-27",
+  "last_seen": "2026-12-27",
+  "movimentos": {
+    "lancando": [
+      "5796192332"
+    ]
+  },
+  "dominios_ligados": [],
+  "funil": {
+    "status": "ilegivel",
+    "resumo": "https://aliexpress.com/ (HTTP 200, curl, 28/12): a raiz devolve só um script de verificação anti-robô (captcha, página «punish»); www.aliexpress.com responde igual. Oferta ilegível; não se tentou passar pela verificação. Domínio novo em hearing: Taboola JP 5796192332 «16チャンネル高品質Bluetooth補聴器、難聴用充電式、インテリジェントノイズキャンセリング機能付き補聴器（Audifonos）» 0 / 0 (first_seen 27/12), listagem de produto (amplificador/aparelho Bluetooth). Lançando. No master de neuropathy já havia aliexpress.com 5651577487 (JP, creme de magnésio, 45, parado, 16/11), fora do nicho. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5796192332",
+      "network": "Taboola",
+      "gravity": 0,
+      "headline": "16チャンネル高品質Bluetooth補聴器、難聴用充電式、インテリジェントノイズキャンセリング機能付き補聴器（Audifonos）",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "movimento": "lancando",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_oricon_co_jp_2026_12_27_e6baf61c.webp"
+    }
+  ],
+  "diff_desde_ontem": "Player novo na coleta de 2026-12-28."
+}
