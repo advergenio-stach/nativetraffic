@@ -1,0 +1,33 @@
+{
+  "data_coleta": "2026-12-28",
+  "nicho": "neuropathy",
+  "tipo": "achado",
+  "prioridade": "teste_promissor",
+  "visao": "C",
+  "ad_id": "5785947142",
+  "ad_url": "https://native.anstrex.com/creative/panel/5785947142",
+  "rede": "Taboola",
+  "rede_slug": "taboola",
+  "headline": "Especialista: pés queimando e formigando? Faça isto antes de dormir hoje",
+  "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_sinonimos_com_2026_12_24_39bf26b7.jpg",
+  "lander_domain": "doutornature.com",
+  "gravity": 23,
+  "ad_strength": 120,
+  "first_seen": "2026-12-24",
+  "last_seen": "2026-12-27",
+  "dias_entre_primeira_e_ultima": 3,
+  "idioma_inferido": "",
+  "geo_hint": "MX,BR",
+  "tags": "",
+  "search_term": "tingling (Translated Text)",
+  "angle_id": "NEURO-A14",
+  "movimento": "lancando",
+  "por_que": "Taboola MX,BR «Especialista: pés queimando e formigando? Faça isto antes de dormir hoje» 23 / 120. Novo no master.",
+  "n_anuncios_do_player": 18,
+  "n_headlines_do_player": 18,
+  "gravity_hoje": 23,
+  "ad_strength_hoje": 120,
+  "leituras": {
+    "2026-12-28": "23/120"
+  }
+}
