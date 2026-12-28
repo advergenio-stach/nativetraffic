@@ -1,0 +1,233 @@
+{
+  "data_coleta": "2026-12-28",
+  "nicho": "neuropathy",
+  "tipo": "lote_player",
+  "lander_domain": "cuidadosdocorpo.com",
+  "status": "volumando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "AdsKeeper",
+    "Taboola"
+  ],
+  "n_anuncios": 14,
+  "n_headlines": 11,
+  "headlines": [
+    "Neuropatia não vem por causa da idade. Conheça o verdadeiro inimigo da neuropatia.",
+    "Neuropatia: Alivie a dor aguda e a queimação - Experimente em casa hoje mesmo.",
+    "Neuropatia? Quando a queimação e o formigamento não param – Experimente isso.",
+    "Neuropatia não vem da falta de vitamina B. Conheça o verdadeiro inimigo da neuropatia.",
+    "Nervos queimando? Saiba qual o verdadeiro inimigo da neuropatia.",
+    "Dores nos nervos? Saiba qual o verdadeiro inimigo da neuropatia.",
+    "Neuropatia e pés queimando? Faça isso imediatamente para aliviar.",
+    "Médicos imploram aos idosos com neuropatia: Faça isso em casa para aliviar.",
+    "Neuropatia não é causada por falta de vitamina. Conheça o verdadeiro motivo da neuropatia.",
+    "A Neuropatia não é causada pela falta de vitamina - Faça isso para aliviar.",
+    "Dormência ou queimação nos pés (neuropatia) após os 50 pode ter uma única causa."
+  ],
+  "max_gravity": 115,
+  "gravity_por_rede": {
+    "adskeeper": {
+      "network": "AdsKeeper",
+      "gravity": 115,
+      "ad_id": "5767428612",
+      "last_seen": "2026-12-25"
+    },
+    "taboola": {
+      "network": "Taboola",
+      "gravity": 85,
+      "ad_id": "5717567687",
+      "last_seen": "2026-12-04"
+    }
+  },
+  "first_seen": "2026-12-04",
+  "last_seen": "2026-12-27",
+  "movimentos": {
+    "lancando": [
+      "5794606596",
+      "5785830575",
+      "5791111855",
+      "5795320984",
+      "5797178956",
+      "5786371095",
+      "5784646938"
+    ],
+    "volumando": [
+      "5767428612"
+    ],
+    "parado": [
+      "5770326962",
+      "5770816352",
+      "5774128870",
+      "5765196710",
+      "5724652344",
+      "5717567687"
+    ]
+  },
+  "dominios_ligados": [
+    "adskeeper.co.uk",
+    "doutornature.com",
+    "recuperabem.site"
+  ],
+  "funil": {
+    "status": "ilegivel",
+    "resumo": "https://cuidadosdocorpo.com/ (HTTP 403, curl, 27/12). Continua ilegível; anúncio novo Taboola BR 5795320984 a 0 em neuropathy; lançando→volumando. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5767428612",
+      "network": "AdsKeeper",
+      "gravity": 115,
+      "headline": "Dores nos nervos? Saiba qual o verdadeiro inimigo da neuropatia.",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-25",
+      "movimento": "volumando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_newsyou_info_2026_12_19_937ccfb8.webp"
+    },
+    {
+      "ad_id": "5717567687",
+      "network": "Taboola",
+      "gravity": 85,
+      "headline": "Dormência ou queimação nos pés (neuropatia) após os 50 pode ter uma única causa.",
+      "first_seen": "2026-12-04",
+      "last_seen": "2026-12-04",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_correiobraziliense_com_br_2026_12_04_b4e9e23b.png"
+    },
+    {
+      "ad_id": "5786371095",
+      "network": "AdsKeeper",
+      "gravity": 56,
+      "headline": "Nervos queimando? Saiba qual o verdadeiro inimigo da neuropatia.",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_newsyou_info_2026_12_24_01e144a2.webp"
+    },
+    {
+      "ad_id": "5794606596",
+      "network": "AdsKeeper",
+      "gravity": 40,
+      "headline": "Neuropatia não vem por causa da idade. Conheça o verdadeiro inimigo da neuropatia.",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-27",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_genioquiz_com_br_2026_12_26_e092d2b0.webp"
+    },
+    {
+      "ad_id": "5724652344",
+      "network": "Taboola",
+      "gravity": 25,
+      "headline": "A Neuropatia não é causada pela falta de vitamina - Faça isso para aliviar.",
+      "first_seen": "2026-12-06",
+      "last_seen": "2026-12-06",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_globo_com_2026_12_06_6ab2eaa6.png"
+    },
+    {
+      "ad_id": "5785830575",
+      "network": "AdsKeeper",
+      "gravity": 16,
+      "headline": "Neuropatia: Alivie a dor aguda e a queimação - Experimente em casa hoje mesmo.",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-27",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_genioquiz_com_br_2026_12_24_5201a1b6.webp"
+    },
+    {
+      "ad_id": "5791111855",
+      "network": "AdsKeeper",
+      "gravity": 13,
+      "headline": "Neuropatia? Quando a queimação e o formigamento não param – Experimente isso.",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-27",
+      "movimento": "lancando",
+      "angle_id": "NEURO-A6",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_genioquiz_com_br_2026_12_25_35a7ee96.webp"
+    },
+    {
+      "ad_id": "5784646938",
+      "network": "Taboola",
+      "gravity": 12,
+      "headline": "Dores nos nervos? Saiba qual o verdadeiro inimigo da neuropatia.",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_globo_com_2026_12_24_dd2ee6a1.png"
+    },
+    {
+      "ad_id": "5795320984",
+      "network": "Taboola",
+      "gravity": 8,
+      "headline": "Neuropatia? Quando a queimação e o formigamento não param – Experimente isso.",
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-A6",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_acidadeon_com_2026_12_26_2fb37bfc.png"
+    },
+    {
+      "ad_id": "5770816352",
+      "network": "AdsKeeper",
+      "gravity": 8,
+      "headline": "Neuropatia e pés queimando? Faça isso imediatamente para aliviar.",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_newsyou_info_2026_12_20_85a60560.webp"
+    },
+    {
+      "ad_id": "5770326962",
+      "network": "AdsKeeper",
+      "gravity": 2,
+      "headline": "Dores nos nervos? Saiba qual o verdadeiro inimigo da neuropatia.",
+      "first_seen": "2026-12-19",
+      "last_seen": "2026-12-19",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_jornalbrasilonline_com_br_2026_12_19_5baa5181.webp"
+    },
+    {
+      "ad_id": "5797178956",
+      "network": "Taboola",
+      "gravity": 0,
+      "headline": "Neuropatia não vem da falta de vitamina B. Conheça o verdadeiro inimigo da neuropatia.",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "movimento": "lancando",
+      "angle_id": "NEURO-A10",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_globo_com_2026_12_27_e1b7998a.png"
+    },
+    {
+      "ad_id": "5774128870",
+      "network": "Taboola",
+      "gravity": 0,
+      "headline": "Médicos imploram aos idosos com neuropatia: Faça isso em casa para aliviar.",
+      "first_seen": "2026-12-20",
+      "last_seen": "2026-12-20",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_globo_com_2026_12_20_e745acad.png"
+    },
+    {
+      "ad_id": "5765196710",
+      "network": "Taboola",
+      "gravity": 0,
+      "headline": "Neuropatia não é causada por falta de vitamina. Conheça o verdadeiro motivo da neuropatia.",
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_globo_com_2026_12_18_341b9356.png"
+    }
+  ],
+  "diff_desde_ontem": "n anúncios agora 14."
+}
