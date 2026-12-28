@@ -1,0 +1,52 @@
+{
+  "data_coleta": "2026-12-28",
+  "nicho": "neuropathy",
+  "tipo": "lote_player",
+  "lander_domain": "keller-cloudflare-pages.pages.dev",
+  "status": "testando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Taboola"
+  ],
+  "n_anuncios": 1,
+  "n_headlines": 1,
+  "headlines": [
+    "Polyneuropathie? Ein einfaches Hausmittel lindert Nervenschmerzen"
+  ],
+  "max_gravity": 47,
+  "gravity_por_rede": {
+    "taboola": {
+      "network": "Taboola",
+      "gravity": 47,
+      "ad_id": "5393145249",
+      "last_seen": "2026-12-27"
+    }
+  },
+  "first_seen": "2026-09-17",
+  "last_seen": "2026-12-27",
+  "movimentos": {
+    "testando": [
+      "5393145249"
+    ]
+  },
+  "dominios_ligados": [
+    "apothekenblatt.de",
+    "wellnessgaze.com"
+  ],
+  "funil": {},
+  "anuncios": [
+    {
+      "ad_id": "5393145249",
+      "network": "Taboola",
+      "gravity": 47,
+      "headline": "Polyneuropathie? Ein einfaches Hausmittel lindert Nervenschmerzen",
+      "first_seen": "2026-09-17",
+      "last_seen": "2026-12-27",
+      "movimento": "testando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_vorschauxxl_de_2026_09_17_b812b384.jpg"
+    }
+  ],
+  "diff_desde_ontem": "classe parado→testando; máx. gravidade 19→47; n anúncios agora 1."
+}
