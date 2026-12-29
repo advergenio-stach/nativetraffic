@@ -1,0 +1,125 @@
+{
+  "data_coleta": "2026-12-29",
+  "nicho": "neuropathy",
+  "tipo": "lote_player",
+  "lander_domain": "stormpop.fun",
+  "status": "lancando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Mgid",
+    "AdsKeeper"
+  ],
+  "n_anuncios": 6,
+  "n_headlines": 2,
+  "headlines": [
+    "Koniec z uczuciem porażenia prądem: Prosta metoda na ból nerwów i neuropatię",
+    "Eksperci: Prosta technika łagodzi przewlekły ból nerwowy (wypróbuj to)"
+  ],
+  "max_gravity": 137,
+  "gravity_por_rede": {
+    "mgid": {
+      "network": "Mgid",
+      "gravity": 0,
+      "ad_id": "5801092907",
+      "last_seen": "2026-12-28"
+    },
+    "adskeeper": {
+      "network": "AdsKeeper",
+      "gravity": 137,
+      "ad_id": "5782679607",
+      "last_seen": "2026-12-24"
+    }
+  },
+  "first_seen": "2026-12-23",
+  "last_seen": "2026-12-28",
+  "movimentos": {
+    "lancando": [
+      "5801092907",
+      "5802323305",
+      "5785514249"
+    ],
+    "parado": [
+      "5785514088",
+      "5782679607",
+      "5782681063"
+    ]
+  },
+  "dominios_ligados": [
+    "adskeeper.co.uk",
+    "naturacomfort.com"
+  ],
+  "funil": {
+    "status": "ilegivel",
+    "resumo": "https://stormpop.fun/ (HTTP 400 nginx, curl, 27/12). Continua ilegível. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5782679607",
+      "network": "AdsKeeper",
+      "gravity": 137,
+      "headline": "Eksperci: Prosta technika łagodzi przewlekły ból nerwowy (wypróbuj to)",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-24",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_newsyou_info_2026_12_23_2c27db2f.webp"
+    },
+    {
+      "ad_id": "5782681063",
+      "network": "AdsKeeper",
+      "gravity": 50,
+      "headline": "Koniec z uczuciem porażenia prądem: Prosta metoda na ból nerwów i neuropatię",
+      "first_seen": "2026-12-23",
+      "last_seen": "2026-12-23",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_newsyou_info_2026_12_23_51648955.webp"
+    },
+    {
+      "ad_id": "5785514249",
+      "network": "AdsKeeper",
+      "gravity": 44,
+      "headline": "Koniec z uczuciem porażenia prądem: Prosta metoda na ból nerwów i neuropatię",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-26",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_fastpic_org_2026_12_24_4854763d.webp"
+    },
+    {
+      "ad_id": "5785514088",
+      "network": "AdsKeeper",
+      "gravity": 9,
+      "headline": "Koniec z uczuciem porażenia prądem: Prosta metoda na ból nerwów i neuropatię",
+      "first_seen": "2026-12-24",
+      "last_seen": "2026-12-24",
+      "movimento": "parado",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/adskeeper_fastpic_org_2026_12_24_c87a1d8a.webp"
+    },
+    {
+      "ad_id": "5801092907",
+      "network": "Mgid",
+      "gravity": 0,
+      "headline": "Koniec z uczuciem porażenia prądem: Prosta metoda na ból nerwów i neuropatię",
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/mgid_kstartrend_com_2026_12_28_1342951e.webp"
+    },
+    {
+      "ad_id": "5802323305",
+      "network": "Mgid",
+      "gravity": 0,
+      "headline": "Koniec z uczuciem porażenia prądem: Prosta metoda na ból nerwów i neuropatię",
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/mgid_nguoi-noi-tieng_com_2026_12_28_a2da2f98.webp"
+    }
+  ],
+  "diff_desde_ontem": "n anúncios agora 6."
+}
