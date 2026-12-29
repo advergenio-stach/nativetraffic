@@ -1,0 +1,33 @@
+{
+  "data_coleta": "2026-12-29",
+  "nicho": "neuropathy",
+  "tipo": "achado",
+  "prioridade": "teste_promissor",
+  "visao": "A+D",
+  "ad_id": "5785017026",
+  "ad_url": "https://native.anstrex.com/creative/panel/5785017026",
+  "rede": "Taboola",
+  "rede_slug": "taboola",
+  "headline": "Dor no nervo não é só idade: pare de comer estes 3 alimentos do dia a dia",
+  "thumbnail_url": "https://appresources.anstrex.com/thumbnails/taboola_wapa_tv_2026_12_24_f442760d.jpg",
+  "lander_domain": "doutornature.com",
+  "gravity": 196,
+  "ad_strength": 583,
+  "first_seen": "2026-12-24",
+  "last_seen": "2026-12-28",
+  "dias_entre_primeira_e_ultima": 4,
+  "idioma_inferido": "pt",
+  "geo_hint": "MX,BR",
+  "tags": "",
+  "search_term": "nerve (Translated Text)",
+  "angle_id": "NEURO-A8",
+  "movimento": "lancando",
+  "por_que": "Taboola MX,BR «Dor no nervo não é só idade: pare de comer estes 3 alimentos do dia a dia» 196 / 583. Maior de 4 anúncios novos em PT hoje.",
+  "n_anuncios_do_player": 22,
+  "n_headlines_do_player": 22,
+  "gravity_hoje": 196,
+  "ad_strength_hoje": 583,
+  "leituras": {
+    "2026-12-29": "196/583"
+  }
+}
