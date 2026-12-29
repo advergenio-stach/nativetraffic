@@ -1,0 +1,52 @@
+{
+  "data_coleta": "2026-12-29",
+  "nicho": "hearing",
+  "tipo": "lote_player",
+  "lander_domain": "copesnub.info",
+  "status": "lancando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Outbrain"
+  ],
+  "n_anuncios": 1,
+  "n_headlines": 1,
+  "headlines": [
+    "O principal inimigo da perda de audição e do zumbido. Leia isto agora mesmo!"
+  ],
+  "max_gravity": 0,
+  "gravity_por_rede": {
+    "outbrain": {
+      "network": "Outbrain",
+      "gravity": 0,
+      "ad_id": "5800967313",
+      "last_seen": "2026-12-28"
+    }
+  },
+  "first_seen": "2026-12-28",
+  "last_seen": "2026-12-28",
+  "movimentos": {
+    "lancando": [
+      "5800967313"
+    ]
+  },
+  "dominios_ligados": [],
+  "funil": {
+    "status": "ok",
+    "resumo": "https://copesnub.info/ (HTTP 200, 29/12): página publicitária/loja em português vendendo tampões auditivos reutilizáveis Happy Ears Ocean Plastics Green (27 dB SNR, 3 pares em 3 estojos verdes por 40,00 €). Domínio novo em hearing: Outbrain 5800967313 «O principal inimigo da perda de audição e do zumbido. Leia isto agora mesmo!» 0 / 0 (first_seen 28/12). Lançando. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5800967313",
+      "network": "Outbrain",
+      "gravity": 0,
+      "headline": "O principal inimigo da perda de audição e do zumbido. Leia isto agora mesmo!",
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "movimento": "lancando",
+      "angle_id": "HEAR-A2",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_uol_com_br_2026_12_28_fd4f4696.webp"
+    }
+  ],
+  "diff_desde_ontem": "Player novo na coleta de 2026-12-29."
+}
