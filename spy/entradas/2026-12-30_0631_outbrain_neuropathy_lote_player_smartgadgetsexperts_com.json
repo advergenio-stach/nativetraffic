@@ -1,0 +1,64 @@
+{
+  "data_coleta": "2026-12-30",
+  "nicho": "neuropathy",
+  "tipo": "lote_player",
+  "lander_domain": "smartgadgetsexperts.com",
+  "status": "lancando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Outbrain"
+  ],
+  "n_anuncios": 2,
+  "n_headlines": 1,
+  "headlines": [
+    "הרופאים פספסו את הטריק הזה? הקלה מהירה על כאבי עצבים בבית"
+  ],
+  "max_gravity": 0,
+  "gravity_por_rede": {
+    "outbrain": {
+      "network": "Outbrain",
+      "gravity": 0,
+      "ad_id": "5804816432",
+      "last_seen": "2026-12-29"
+    }
+  },
+  "first_seen": "2026-12-29",
+  "last_seen": "2026-12-29",
+  "movimentos": {
+    "lancando": [
+      "5804816432",
+      "5806607628"
+    ]
+  },
+  "dominios_ligados": [],
+  "funil": {
+    "status": "ok",
+    "resumo": "https://smartgadgetsexperts.com/ (HTTP 200, redireciona para www, 30/12): a raiz é um comparativo genérico de limpadores de hortifrúti; a oferta do anúncio não aparece na raiz. Domínio novo em neuropathy: Outbrain IL 5804816432 e 5806607628 «הרופאים פספסו את הטריק הזה? הקלה מהירה על כאבי עצבים בבית» 0 / 0 (dores nos nervos, hebraico). Lançando. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5804816432",
+      "network": "Outbrain",
+      "gravity": 0,
+      "headline": "הרופאים פספסו את הטריק הזה? הקלה מהירה על כאבי עצבים בבית",
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_rgg-news_co_il_2026_12_29_ab4b7a86.webp"
+    },
+    {
+      "ad_id": "5806607628",
+      "network": "Outbrain",
+      "gravity": 0,
+      "headline": "הרופאים פספסו את הטריק הזה? הקלה מהירה על כאבי עצבים בבית",
+      "first_seen": "2026-12-29",
+      "last_seen": "2026-12-29",
+      "movimento": "lancando",
+      "angle_id": "NEURO-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_matanot-ktanot_co_il_2026_12_29_6a39a93c.webp"
+    }
+  ],
+  "diff_desde_ontem": "Player novo na coleta de 2026-12-30."
+}
