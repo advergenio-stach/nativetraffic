@@ -3,26 +3,83 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: dark;
+  scrollbar-color: #2a2c38 transparent;
 }
 
 body {
   @apply bg-bg text-zinc-100 antialiased;
-  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+/* Soft violet light behind the top left corner, fixed while the page scrolls. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(620px 420px at 60px -60px, rgb(122 112 200 / 0.24), transparent 70%),
+    radial-gradient(900px 380px at 45% -220px, rgb(122 112 200 / 0.12), transparent 70%);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #a99cff;
+    outline-offset: 2px;
+  }
+}
+
+::selection {
+  background: rgb(169 156 255 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @layer components {
-  .card { @apply rounded-xl border border-line bg-panel; }
+  .page-title {
+    @apply bg-clip-text pb-1 text-[28px] font-medium leading-tight tracking-[-0.02em] text-transparent md:text-[32px];
+    background-image: linear-gradient(95deg, #fff 35%, #8f90a8);
+  }
+  .card {
+    @apply rounded-2xl border border-line;
+    background: linear-gradient(180deg, #101118, #0b0c10);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.03);
+  }
   .card-pad { @apply p-5; }
-  .label { @apply text-[11px] font-medium uppercase tracking-wider text-faint; }
-  .h-section { @apply mb-3 mt-8 text-sm font-semibold text-zinc-300; }
-  .chip { @apply rounded-md px-2.5 py-1 text-xs text-muted transition hover:text-zinc-100; }
-  .chip-on { @apply bg-accent/15 text-accent; }
-  .input { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm outline-none placeholder:text-faint focus:border-accent/60; }
-  .btn { @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition disabled:opacity-50; }
-  .btn-primary { @apply btn bg-accent text-black hover:bg-accent/90; }
-  .btn-ghost { @apply btn border border-line text-zinc-300 hover:bg-panel2; }
-  .tbl th { @apply px-3 py-2 text-left text-[11px] font-medium uppercase tracking-wider text-faint; }
-  .tbl td { @apply border-t border-line px-3 py-2.5 text-sm; }
+  .label { @apply text-xs font-medium text-faint; }
+  .h-section { @apply mb-4 mt-10 text-lg font-medium tracking-tight text-zinc-100; }
+  .chip { @apply rounded-lg border border-transparent px-3 py-1.5 text-xs text-muted transition-colors hover:text-zinc-100; }
+  .chip-on { @apply border-brand/20 bg-brand/15 text-brand hover:text-brand; }
+  .input { @apply w-full rounded-lg border border-line bg-bg px-3 py-2 text-sm outline-none transition-colors placeholder:text-faint hover:border-[#2c2e3b] focus:border-brand/60; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary {
+    @apply btn bg-[#e9e6ff] text-[#14121f] hover:bg-white;
+  }
+  .btn-ghost { @apply btn border border-line bg-white/[0.02] text-zinc-300 hover:border-[#2c2e3b] hover:bg-panel2 hover:text-zinc-100; }
+  .pill { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium; }
+  .pill-good { @apply border-accent/20 bg-accent/10 text-accent; }
+  .pill-bad { @apply border-bad/20 bg-bad/10 text-bad; }
+  .pill-flat { @apply border-line bg-panel2 text-muted; }
+  table { font-variant-numeric: tabular-nums; }
+  .tbl thead { @apply bg-white/[0.02]; }
+  .tbl th { @apply whitespace-nowrap px-4 py-3 text-xs font-normal text-muted; }
+  .tbl th:not([class*="text-right"]) { @apply text-left; }
+  .tbl td { @apply border-t border-line px-4 py-3 text-sm; }
+  .tbl tbody tr { @apply transition-colors hover:bg-white/[0.02]; }
 }
+
+/* Orders travelling from the store to the CRM (Shopify page). */
+@keyframes travel {
+  from { left: 0; opacity: 0; }
+  15%, 85% { opacity: 1; }
+  to { left: calc(100% - 8px); opacity: 0; }
+}
+.travel { animation: travel 1.8s linear infinite; }

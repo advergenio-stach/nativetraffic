@@ -1,6 +1,7 @@
 "use client";
+import { PlatformLogo } from "@/components/PlatformLogo";
 import { useEffect, useMemo, useState } from "react";
-import { PLATFORM_COLOR, int, money } from "@/components/format";
+import { int, money } from "@/components/format";
 import { CampaignHistory } from "@/components/campaignParts";
 import { CampaignStudio, type StudioMode } from "@/components/CampaignStudio";
 import type { CampaignLogEntry } from "@/lib/store";
@@ -188,11 +189,11 @@ export default function Trafego() {
   }
 
   return (
-    <div className="mx-auto max-w-[1500px]">
+    <div>
       <header className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-2xl font-semibold tracking-tight">Tráfego</h1>
+            <h1 className="page-title">Tráfego</h1>
             <button className="btn-primary py-1.5 text-xs" onClick={() => setStudio({ mode: "create" })}>
               + Criar campanha
             </button>
@@ -203,7 +204,7 @@ export default function Trafego() {
           <p className="mt-1 text-sm text-muted">Gasto das APIs das fontes, vendas e receita da Shopify, custos reais (Wiio, taxas, reembolsos).</p>
         </div>
         <div className="flex flex-col gap-2 xl:items-end">
-          <div className="flex flex-wrap gap-1 rounded-lg border border-line bg-panel p-1">
+          <div className="flex flex-wrap gap-1 rounded-xl border border-line bg-panel p-1">
             {PRESETS.map(([id, label]) => (
               <button
                 key={id}
@@ -236,8 +237,8 @@ export default function Trafego() {
       <div className={`transition-opacity ${loading ? "opacity-50" : ""}`}>
         <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-5">
           <Kpi label="Investimento" value={t ? money(t.spend, cur) : "—"} />
-          <Kpi label="Receita" value={t ? money(t.revenue, cur) : "—"} tone="good" />
-          <Kpi label="Lucro real" value={t ? money(t.profit, cur) : "—"} tone={t && t.profit < 0 ? "bad" : "good"} />
+          <Kpi label="Receita" value={t ? money(t.revenue, cur) : "—"} />
+          <Kpi label="Lucro real" value={t ? money(t.profit, cur) : "—"} tone={!t ? undefined : t.profit < 0 ? "bad" : "good"} />
           <Kpi label="ROAS" value={t && t.spend ? `${t.roas.toFixed(2)}x` : "—"} />
           <Kpi label="CPA real" value={t && t.sales ? money(t.cpa, cur, 2) : "—"} hint={t ? `${int(t.sales)} vendas` : ""} />
         </div>
@@ -269,7 +270,7 @@ export default function Trafego() {
         <div className="card mt-2 overflow-x-auto">
           <table className="w-full text-sm" style={{ minWidth: 340 + cols.length * 92 }}>
             <thead>
-              <tr className="text-[10px] uppercase tracking-wider text-faint">
+              <tr className="text-xs text-faint">
                 <th className="px-4 pt-3 text-left font-medium">Fonte</th>
                 {cols.map((c) => (
                   <th key={c.id} className="whitespace-nowrap px-2.5 pt-3 text-right font-medium">
@@ -408,7 +409,7 @@ function Kpi({ label, value, tone, hint }: { label: string; value: string; tone?
   return (
     <div className="card card-pad">
       <div className="label">{label}</div>
-      <div className={`mt-1 text-2xl font-semibold tabular-nums ${c}`}>{value}</div>
+      <div className={`mt-1 text-2xl font-medium tabular-nums ${c}`}>{value}</div>
       {hint && <div className="mt-0.5 text-[11px] text-faint">{hint}</div>}
     </div>
   );
@@ -487,7 +488,7 @@ function Budget({
     );
   const edit = onEdit && (
     <button
-      className="ml-1 rounded border border-line px-1 text-[10px] text-muted hover:border-info hover:text-info"
+      className="ml-1 rounded border border-line px-1 text-[10px] text-muted hover:border-brand hover:text-brand"
       title="Editar orçamento diário"
       onClick={() => {
         setVal(String(budget || ""));
@@ -508,12 +509,12 @@ function Budget({
   const pct = Math.min(100, (spend / (budget * days)) * 100);
   return (
     <div className="ml-auto w-24 text-right">
-      <div className="tabular-nums text-info">
+      <div className="tabular-nums">
         {money(budget, cur)}
         {edit}
       </div>
       <div className="mt-1 h-1 rounded-full bg-white/10">
-        <div className={`h-1 rounded-full ${pct >= 90 ? "bg-warn" : "bg-accent"}`} style={{ width: `${pct}%` }} />
+        <div className={`h-1 rounded-full ${pct >= 90 ? "bg-warn" : "bg-brand"}`} style={{ width: `${pct}%` }} />
       </div>
       <div className="text-[10px] text-faint">
         {pct.toFixed(0)}% usado{caption ? ` · ${caption}` : ""}
@@ -566,20 +567,20 @@ function Cells({
             );
           case "revenue":
             return (
-              <td key={c.id} className={`${cell} text-accent`}>
+              <td key={c.id} className={cell}>
                 {money(x.revenue, cur)}
               </td>
             );
           case "sales":
             return (
-              <td key={c.id} className={`${cell} text-info`}>
+              <td key={c.id} className={cell}>
                 {int(x.sales)}
                 {x.upsells > 0 && <span className="text-[10px] text-faint"> +{int(x.upsells)}</span>}
               </td>
             );
           case "cpa":
             return (
-              <td key={c.id} className={`${cell} text-info`}>
+              <td key={c.id} className={cell}>
                 {x.sales ? money(x.cpa, cur, 2) : "—"}
               </td>
             );
@@ -597,7 +598,7 @@ function Cells({
             );
           case "ic":
             return (
-              <td key={c.id} className={`${cell} text-info`}>
+              <td key={c.id} className={cell}>
                 {x.ic === null ? "—" : int(x.ic)}
               </td>
             );
@@ -643,12 +644,7 @@ function PlatformRows({
         <td className="px-4 py-3">
           <div className="flex items-center gap-3">
             <span className="w-3 text-muted">{isOpen ? "▾" : "▸"}</span>
-            <span
-              className="flex h-7 w-7 items-center justify-center rounded-md text-[11px] font-bold text-black"
-              style={{ background: PLATFORM_COLOR[p.platform] ?? "#888" }}
-            >
-              {p.label.slice(0, 1)}
-            </span>
+            <PlatformLogo id={p.platform} size={30} fallback={p.label.slice(0, 1)} />
             <span className="font-semibold">{p.label}</span>
             <span className={`h-1.5 w-1.5 rounded-full ${running ? "bg-accent" : "bg-zinc-600"}`} title={running ? "Com campanhas ativas" : "Nada ativo"} />
           </div>
@@ -800,7 +796,7 @@ function CampaignRow({
   };
   const tab = (k: "ads" | "sites", text: string) => (
     <button
-      className={`rounded-md border px-2 py-0.5 text-[11px] ${panel === k ? "border-accent/60 text-accent" : "border-line text-muted hover:text-zinc-100"}`}
+      className={`rounded-md border px-2 py-0.5 text-[11px] ${panel === k ? "border-brand/60 text-brand" : "border-line text-muted hover:text-zinc-100"}`}
       onClick={() => setPanel(panel === k ? null : k)}
     >
       {text} {panel === k ? "▴" : "▾"}
@@ -825,7 +821,7 @@ function CampaignRow({
             <span className="w-9" />
           )}
           <div className="min-w-0">
-            <div className="max-w-[300px] truncate text-[13px] font-medium text-zinc-100 xl:max-w-[380px]" title={c.name}>
+            <div className="max-w-[300px] truncate text-[13px] font-medium text-zinc-100 2xl:max-w-[380px]" title={c.name}>
               {c.name}
             </div>
             <div className="flex items-center gap-2 text-[11px]">
@@ -954,7 +950,7 @@ function InsightPanel({ c, kind, rangeQuery, cur }: { c: TreeCampaign; kind: "ad
       </div>
       <div className="max-h-[420px] overflow-auto rounded-lg border border-line">
         <table className="w-full text-xs">
-          <thead className="sticky top-0 bg-panel text-[10px] uppercase tracking-wider text-faint">
+          <thead className="sticky top-0 bg-panel text-xs text-faint">
             <tr>
               <th className="px-2 py-1.5 text-left font-normal">{kind === "ads" ? "Criativo" : c.platform === "revcontent" ? "Widget" : "Portal"}</th>
               <th className={th}>Gasto</th>
@@ -1003,7 +999,7 @@ function InsightPanel({ c, kind, rangeQuery, cur }: { c: TreeCampaign; kind: "ad
                   <td className={td}>{money(r.cpc, cur, 3)}</td>
                   <td className={td}>{int(r.conversions)}</td>
                   <td className={`${td} ${bad ? "text-bad" : ""}`}>{r.conversions ? money(r.cpa, cur, 2) : bad ? "sem conv." : "—"}</td>
-                  <td className={`${td} text-info`}>{sales ? sales.toFixed(1) : "0"}</td>
+                  <td className={td}>{sales ? sales.toFixed(1) : "0"}</td>
                   <td className={td}>{r.spend ? `${roas.toFixed(2)}x` : "—"}</td>
                   <td className="px-2 py-1.5 text-right">
                     <button

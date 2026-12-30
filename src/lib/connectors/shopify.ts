@@ -1,4 +1,4 @@
-import type { Credentials, DateRange, Order, TestResult } from "../types";
+import type { CrmOrder, Credentials, DateRange, Order, TestResult } from "../types";
 import { cached, hashKey } from "../cache";
 import { http, num } from "./http";
 
@@ -38,7 +38,7 @@ async function accessToken(c: Credentials): Promise<string> {
   ).catch((e: Error) => {
     if (/shop_not_permitted/.test(e.message)) {
       throw new Error(
-        "Falta um passo: clique no botão verde \"Autorizar na Shopify\" logo abaixo e aprove o app na tela da loja.",
+        "Falta um passo: clique em \"Autorizar na Shopify\" e aprove o app na tela da loja.",
       );
     }
     throw e;
@@ -104,11 +104,7 @@ export async function test(c: Credentials): Promise<TestResult> {
   return { ok: true, message: `Conectado a ${d.shop.name} (${d.shop.currencyCode})` };
 }
 
-const ORDERS_QUERY = `
-query Orders($q: String!, $after: String) {
-  orders(first: 100, after: $after, query: $q, sortKey: CREATED_AT) {
-    pageInfo { hasNextPage endCursor }
-    nodes {
+const ORDER_FIELDS = `
       id
       name
       createdAt
@@ -124,7 +120,14 @@ query Orders($q: String!, $after: String) {
           originalUnitPriceSet { shopMoney { amount } }
           variant { inventoryItem { unitCost { amount } } }
         }
-      }
+      }`;
+
+const ORDERS_QUERY = `
+query Orders($q: String!, $after: String) {
+  orders(first: 100, after: $after, query: $q, sortKey: CREATED_AT) {
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      ${ORDER_FIELDS}
     }
   }
 }`;
@@ -162,6 +165,147 @@ export function localDay(iso: string, timeZone: string) {
 
 export const UPSELL_TAG = /upsell|aftersell|zipify|ocu|order bump/i;
 
+function toOrder(o: RawOrder, tz: string): Order {
+  const visit = o.customerJourneySummary?.lastVisit;
+  const utm = visit?.utmParameters;
+  return {
+    id: o.id,
+    name: o.name,
+    createdAt: o.createdAt,
+    date: localDay(o.createdAt, tz),
+    total: num(o.totalPriceSet.shopMoney.amount),
+    refunded: num(o.totalRefundedSet.shopMoney.amount),
+    country: o.shippingAddress?.countryCodeV2,
+    utmSource: utm?.source ?? undefined,
+    utmCampaign: utm?.campaign ?? undefined,
+    referrer: visit?.source ?? undefined,
+    isSubscription: o.tags.some((t) => /subscription|recurring|kaching/i.test(t)),
+    hasUpsell: o.tags.some((t) => UPSELL_TAG.test(t)),
+    lines: o.lineItems.nodes.map((l) => ({
+      product: l.title,
+      quantity: l.quantity,
+      price: num(l.originalUnitPriceSet.shopMoney.amount),
+      unitCost: num(l.variant?.inventoryItem.unitCost?.amount),
+    })),
+  };
+}
+
+/** Shopify's answer when the app has no read_customers scope (or no access to protected customer data). */
+export const isCustomerDenied = (e: unknown) => /ACCESS_DENIED|access denied|read_customers|protected customer/i.test(String((e as Error)?.message ?? e));
+
+/** How many orders a sync will read; undefined when Shopify won't say (the sync goes on without a total). */
+export async function countUpdatedOrders(c: Credentials, since?: string): Promise<number | undefined> {
+  try {
+    const d = await gql<{ ordersCount: { count: number } | null }>(
+      c,
+      `query CrmOrdersCount($q: String) { ordersCount(query: $q, limit: null) { count } }`,
+      { q: since ? `updated_at:>='${since}'` : null },
+    );
+    return d.ordersCount?.count;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Permissions the store actually granted to the app. */
+export async function grantedScopes(c: Credentials): Promise<string[]> {
+  const d = await gql<{ currentAppInstallation: { accessScopes: { handle: string }[] } }>(
+    c,
+    `{ currentAppInstallation { accessScopes { handle } } }`,
+  );
+  return d.currentAppInstallation.accessScopes.map((s) => s.handle);
+}
+
+/**
+ * Orders created or changed since a moment (all of them when empty), page by page, for the CRM's own copy.
+ * Of the customer it asks only for the id and the number of orders. Returns the store's timezone.
+ */
+export async function eachUpdatedOrders(
+  c: Credentials,
+  opts: { since?: string; withCustomer: boolean },
+  onPage: (orders: CrmOrder[]) => Promise<void>,
+): Promise<string> {
+  const { shop } = await gql<{ shop: { ianaTimezone: string } }>(c, `{ shop { ianaTimezone } }`);
+  const tz = shop.ianaTimezone || "UTC";
+  const query = `
+query CrmOrders($q: String, $after: String) {
+  orders(first: 50, after: $after, query: $q, sortKey: UPDATED_AT) {
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      updatedAt
+      cancelledAt
+      paymentGatewayNames
+      ${opts.withCustomer ? "customer { legacyResourceId numberOfOrders }" : ""}
+      ${ORDER_FIELDS}
+    }
+  }
+}`;
+  type Raw = RawOrder & {
+    updatedAt: string;
+    cancelledAt: string | null;
+    paymentGatewayNames?: string[];
+    customer?: { legacyResourceId: string; numberOfOrders: string } | null;
+  };
+  type Page = { orders: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: Raw[] } };
+  let after: string | null = null;
+  const next = async (attempt = 0): Promise<Page> => {
+    try {
+      return await gql<Page>(c, query, { q: opts.since ? `updated_at:>='${opts.since}'` : null, after });
+    } catch (e) {
+      // A long first read can use up Shopify's query allowance, which refills in seconds.
+      if (attempt >= 5 || !/THROTTLED|\b429\b/.test(String((e as Error)?.message))) throw e;
+      await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)));
+      return next(attempt + 1);
+    }
+  };
+  for (;;) {
+    const d = await next();
+    await onPage(
+      d.orders.nodes.map((o) => ({
+        ...toOrder(o, tz),
+        updatedAt: o.updatedAt,
+        cancelled: !!o.cancelledAt,
+        gateways: o.paymentGatewayNames ?? [],
+        customerId: o.customer?.legacyResourceId,
+        customerOrders: o.customer ? num(o.customer.numberOfOrders) : undefined,
+      })),
+    );
+    if (!d.orders.pageInfo.hasNextPage) return tz;
+    after = d.orders.pageInfo.endCursor;
+  }
+}
+
+export type StoreProduct = { id: string; title: string; price: number; maxPrice: number; currency: string; description: string; images: string[] };
+
+/** Active products with their photos, the latest changed first. */
+export async function listProducts(c: Credentials): Promise<StoreProduct[]> {
+  const key = hashKey("shopify-products", c.shop, c.clientId ?? "", c.accessToken ?? "");
+  return (
+    await cached(key, async () => {
+      type Node = {
+        id: string;
+        title: string;
+        description: string;
+        priceRangeV2: { minVariantPrice: { amount: string; currencyCode: string }; maxVariantPrice: { amount: string } };
+        media: { nodes: { preview: { image: { url: string } | null } | null }[] };
+      };
+      const d = await gql<{ products: { nodes: Node[] } }>(
+        c,
+        `{ products(first: 60, query: "status:active", sortKey: UPDATED_AT, reverse: true) { nodes { id title description(truncateAt: 400) priceRangeV2 { minVariantPrice { amount currencyCode } maxVariantPrice { amount } } media(first: 3) { nodes { preview { image { url } } } } } } }`,
+      );
+      return d.products.nodes.map((p) => ({
+        id: p.id,
+        title: p.title,
+        description: p.description,
+        price: num(p.priceRangeV2.minVariantPrice.amount),
+        maxPrice: num(p.priceRangeV2.maxVariantPrice.amount),
+        currency: p.priceRangeV2.minVariantPrice.currencyCode,
+        images: p.media.nodes.map((m) => m.preview?.image?.url ?? "").filter(Boolean),
+      }));
+    })
+  ).value;
+}
+
 export async function fetchOrders(c: Credentials, range: DateRange): Promise<Order[]> {
   const key = hashKey("shopify", c.shop, c.clientId ?? "", c.accessToken ?? "", range);
   return (await cached(key, () => fetchOrdersLive(c, range))).value;
@@ -183,30 +327,9 @@ async function fetchOrdersLive(c: Credentials, range: DateRange): Promise<Order[
     const d: { orders: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: RawOrder[] } } =
       await gql(c, ORDERS_QUERY, { q, after });
     for (const o of d.orders.nodes) {
-      const visit = o.customerJourneySummary?.lastVisit;
-      const utm = visit?.utmParameters;
-      const date = localDay(o.createdAt, tz);
-      if (date < range.from || date > range.to) continue;
-      out.push({
-        id: o.id,
-        name: o.name,
-        createdAt: o.createdAt,
-        date,
-        total: num(o.totalPriceSet.shopMoney.amount),
-        refunded: num(o.totalRefundedSet.shopMoney.amount),
-        country: o.shippingAddress?.countryCodeV2,
-        utmSource: utm?.source ?? undefined,
-        utmCampaign: utm?.campaign ?? undefined,
-        referrer: visit?.source ?? undefined,
-        isSubscription: o.tags.some((t) => /subscription|recurring|kaching/i.test(t)),
-        hasUpsell: o.tags.some((t) => UPSELL_TAG.test(t)),
-        lines: o.lineItems.nodes.map((l) => ({
-          product: l.title,
-          quantity: l.quantity,
-          price: num(l.originalUnitPriceSet.shopMoney.amount),
-          unitCost: num(l.variant?.inventoryItem.unitCost?.amount),
-        })),
-      });
+      const order = toOrder(o, tz);
+      if (order.date < range.from || order.date > range.to) continue;
+      out.push(order);
     }
     if (!d.orders.pageInfo.hasNextPage) break;
     after = d.orders.pageInfo.endCursor;
@@ -278,4 +401,51 @@ async function fetchFunnelLive(c: Credentials, range: DateRange): Promise<Funnel
     source: "contato",
     days: [...byDay.entries()].map(([date, n]) => ({ date, sessions: 0, carts: 0, checkouts: n, completed: 0 })),
   };
+}
+
+/** AfterSell's standard tag, put on every order in which the customer accepted an offer after paying. */
+const AFTERSELL = "tag:'AfterSell Upsell'";
+export type AcceptedOffer = { name: string; createdAt: string; first: number; total: number; added: number };
+
+/** Orders with an accepted AfterSell offer. The offer is added after the order exists, so it is the total minus the first total. */
+export async function listAcceptedOffers(c: Credentials, periods: number[]) {
+  return (
+    await cached(
+      hashKey("shopify-aftersell", c.shop, c.clientId ?? "", c.accessToken ?? "", periods),
+      async () => {
+        const { shop } = await gql<{ shop: { currencyCode: string; ianaTimezone: string } }>(c, `{ shop { currencyCode ianaTimezone } }`);
+        const today = new Date().toLocaleDateString("sv-SE", { timeZone: shop.ianaTimezone });
+        const from = (days: number) => {
+          const d = new Date(`${today}T00:00:00Z`);
+          d.setUTCDate(d.getUTCDate() - (days - 1));
+          return d.toISOString().slice(0, 10);
+        };
+        const counts: Record<number, number> = {};
+        for (const p of periods) {
+          const r = await gql<{ ordersCount: { count: number } }>(c, `query AcceptedBase($q: String!) { ordersCount(query: $q, limit: null) { count } }`, { q: `created_at:>=${from(p)}` });
+          counts[p] = r.ordersCount.count;
+        }
+        type Money = { shopMoney: { amount: string } };
+        type Node = { name: string; createdAt: string; originalTotalPriceSet: Money; totalPriceSet: Money };
+        const offers: (AcceptedOffer & { day: string })[] = [];
+        let after: string | null = null;
+        for (let i = 0; i < 100; i++) {
+          const r: { orders: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: Node[] } } = await gql(
+            c,
+            `query AcceptedOffers($q: String!, $after: String) { orders(first: 100, after: $after, query: $q, sortKey: CREATED_AT, reverse: true) { pageInfo { hasNextPage endCursor } nodes { name createdAt originalTotalPriceSet { shopMoney { amount } } totalPriceSet { shopMoney { amount } } } } }`,
+            { q: `${AFTERSELL} created_at:>=${from(Math.max(...periods))}`, after },
+          );
+          for (const o of r.orders.nodes) {
+            const first = num(o.originalTotalPriceSet.shopMoney.amount);
+            const total = num(o.totalPriceSet.shopMoney.amount);
+            offers.push({ name: o.name, createdAt: o.createdAt, day: new Date(o.createdAt).toLocaleDateString("sv-SE", { timeZone: shop.ianaTimezone }), first, total, added: Math.max(0, total - first) });
+          }
+          if (!r.orders.pageInfo.hasNextPage) break;
+          after = r.orders.pageInfo.endCursor;
+        }
+        return { currency: shop.currencyCode, timeZone: shop.ianaTimezone, today, starts: Object.fromEntries(periods.map((p) => [p, from(p)])) as Record<number, string>, counts, offers };
+      },
+      { ttl: 10 * 60_000 },
+    )
+  ).value;
 }

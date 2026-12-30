@@ -8,6 +8,8 @@ import type { Funnel } from "./connectors/shopify";
 import { PLATFORM_LABEL, platformFromOrder } from "./registry";
 import { readSpendBook, recordSpend, spendFromBook } from "./history";
 import { applyManualSpend, listManualSpend } from "./manualSpend";
+import { orderCosts } from "./orderCosts";
+import { whopFeeRates } from "./whopFees";
 import {
   getSettings,
   getSupplierCosts,
@@ -77,6 +79,8 @@ export type Metrics = {
     productCost: number;
     shipping: number;
     fees: number;
+    /** Orders whose fee is the real one (paid through Whop). */
+    realFeeOrders: number;
     trackedSales: number;
     upsellRate: number;
     cogsEstimated: boolean;
@@ -295,9 +299,13 @@ export async function computeMetrics(range: DateRange): Promise<Metrics> {
     spend = d.spend;
   }
 
+  // A problem reading the saved Whop payments must not take the dashboard down: the set fee is used instead.
+  const realFees = demo ? undefined : await whopFeeRates().catch(() => undefined);
+
   return aggregate({
     range,
     orders,
+    realFees,
     spend,
     rtRows: demo ? [] : rtRows,
     hasRedtrack: !!rt,
@@ -324,6 +332,7 @@ export function aggregate(input: {
   rtRows?: SpendRow[];
   hasRedtrack?: boolean;
   supplierCosts?: Record<string, SupplierCost>;
+  realFees?: Map<string, number>;
   funnel?: Funnel | null;
   settings: Settings;
   warnings: string[];
@@ -334,30 +343,7 @@ export function aggregate(input: {
   const { range, orders, spend, settings } = input;
   const rtRows = input.rtRows ?? [];
 
-  const supplierCost = (product: string): number | undefined => {
-    const name = product.toLowerCase();
-    let best: [string, number] | undefined;
-    for (const [k, v] of Object.entries(settings.productCosts ?? {})) {
-      const key = k.toLowerCase().trim();
-      if (key && name.includes(key) && (!best || key.length > best[0].length)) best = [key, v];
-    }
-    return best?.[1];
-  };
-  const knownUnitCost = (l: Order["lines"][number]) => l.unitCost || supplierCost(l.product);
-  // Unknown product: the average unit cost learned from the Wiio uploads, else the default % of the price.
-  const model = settings.supplierModel;
-  const lineCost = (l: Order["lines"][number]) =>
-    l.quantity * (knownUnitCost(l) ?? (model?.avgProductPerUnit || (l.price * settings.defaultCogsPercent) / 100));
-  const exact = (o: Order) => input.supplierCosts?.[o.name ?? o.id];
-  const tableShipping = (o: Order) => {
-    const units = sum(o.lines.map((l) => l.quantity));
-    if (!units || !settings.shippingFirstItem) return 0;
-    return settings.shippingFirstItem + (units - 1) * (settings.shippingExtraItem || 0);
-  };
-  const shippingFor = (o: Order) => exact(o)?.shipping ?? tableShipping(o);
-  const productCostFor = (o: Order) => exact(o)?.product ?? sum(o.lines.map(lineCost));
-  const feeFor = (o: Order) => o.total * (settings.paymentFeePercent / 100) + settings.paymentFeeFixed;
-  const costFor = (o: Order) => productCostFor(o) + shippingFor(o);
+  const { exact, knownUnitCost, lineCost, shippingFor, feeFor, hasRealFee, costFor } = orderCosts(settings, input.supplierCosts, input.realFees);
   const platformOf = (o: Order) => (o.isSubscription ? "subscription" : platformFromOrder(o));
   const isTracked = (p: string) => !["untracked", "subscription", "other"].includes(p);
 
@@ -640,6 +626,7 @@ export function aggregate(input: {
       productCost,
       shipping,
       fees,
+      realFeeOrders: orders.filter(hasRealFee).length,
       trackedSales,
       upsellRate: div(orders.filter((o) => o.hasUpsell).length, orders.length) * 100,
       cogsEstimated,

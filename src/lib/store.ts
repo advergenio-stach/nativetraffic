@@ -255,7 +255,7 @@ function decrypt(payload: string): string {
 type Sql = ReturnType<typeof postgres>;
 let sqlPromise: Promise<Sql> | null = null;
 
-function db(): Promise<Sql> | null {
+export function db(): Promise<Sql> | null {
   const url = process.env.DATABASE_URL;
   if (!url) return null;
   sqlPromise ??= (async () => {

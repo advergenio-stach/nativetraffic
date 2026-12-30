@@ -47,7 +47,14 @@ function detectIc(rows: Row[], purchaseKey: string | undefined, override?: strin
 
 export async function test(c: Credentials): Promise<TestResult> {
   const today = new Date().toISOString().slice(0, 10);
-  await reportLive(c, { from: today, to: today }, "date");
+  try {
+    await reportLive(c, { from: today, to: today }, "date");
+  } catch (e) {
+    const status = /^(\d{3})\b/.exec((e as Error).message)?.[1];
+    if (status === "401" || status === "403") throw new Error("O RedTrack recusou a chave. Confira a API key e se o plano inclui acesso à API.");
+    if (status === "429") throw new Error("Muitas consultas seguidas ao RedTrack. Espere um minuto e tente de novo.");
+    throw new Error("O RedTrack não respondeu. Tente de novo em alguns minutos.");
+  }
   return { ok: true, message: "API key válida" };
 }
 
@@ -180,5 +187,49 @@ export async function listCampaigns(c: Credentials): Promise<RtCampaignInfo[]> {
         };
       });
     }, { ttl: 10 * 60_000 })
+  ).value;
+}
+
+/** Ways to break down the report in the RedTrack page. */
+export const RT_GROUPS = ["campaign", "source", "landing", "offer", "country", "device", "date"] as const;
+export type RtGroup = (typeof RT_GROUPS)[number];
+export type RtRow = { id: string; name: string; clicks: number; lpViews: number; lpClicks: number; ic: number | null; conversions: number; revenue: number; cost: number };
+
+/** The same purchase, revenue and cost fields the rest of the CRM uses. */
+export async function fetchBreakdown(c: Credentials, range: DateRange, group: RtGroup, icField?: string): Promise<RtRow[]> {
+  const rows = await report(c, range, group);
+  const k = { cost: chooseKey(rows, COST), revenue: chooseKey(rows, REVENUE), conversions: chooseKey(rows, CONVERSIONS) };
+  const ic = detectIc(rows, k.conversions, icField).key;
+  const get = (r: Row, key?: string) => (key ? num(r[key]) : 0);
+  return rows.map((r, i) => {
+    const title = r[`${group}_title`] ?? r[group] ?? r[`${group}_id`];
+    return {
+      id: `${r[`${group}_id`] ?? title ?? ""}#${i}`,
+      name: title ? String(title) : "Não informado",
+      clicks: num(r.clicks),
+      lpViews: num(r.lp_views),
+      lpClicks: num(r.lp_clicks),
+      ic: ic ? num(r[ic]) : null,
+      conversions: get(r, k.conversions),
+      revenue: get(r, k.revenue),
+      cost: get(r, k.cost),
+    };
+  });
+}
+
+export type RtProblem = { critical: boolean; what: string; description: string; since?: string };
+/** Open problems of RedTrack's Health Center: broken integrations, failing postbacks, domains. */
+export async function fetchProblems(c: Credentials): Promise<RtProblem[]> {
+  return (
+    await cached(
+      hashKey("rt-health", c.apiKey),
+      async () => {
+        const r = await http<{ items?: { severity?: string; description?: string; object_id?: string; first_seen_at?: string; details?: { title?: string } }[] }>(
+          `${BASE}/health-center/findings?${new URLSearchParams({ api_key: c.apiKey, status: "open", per_page: "50" })}`,
+        );
+        return (r.items ?? []).map((x) => ({ critical: x.severity === "critical", what: x.details?.title ?? x.object_id ?? "", description: x.description ?? "", since: x.first_seen_at }));
+      },
+      { ttl: 30 * 60_000 },
+    )
   ).value;
 }
