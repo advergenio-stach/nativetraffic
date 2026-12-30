@@ -1,0 +1,177 @@
+{
+  "data_coleta": "2026-12-30",
+  "nicho": "hearing",
+  "tipo": "lote_player",
+  "lander_domain": "numbwax.site",
+  "status": "escalando",
+  "tipo_player": "oferta_resposta_direta",
+  "tipo_nota": "",
+  "redes": [
+    "Outbrain"
+  ],
+  "n_anuncios": 11,
+  "n_headlines": 2,
+  "headlines": [
+    "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+    "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το αμέσως"
+  ],
+  "max_gravity": 375,
+  "gravity_por_rede": {
+    "outbrain": {
+      "network": "Outbrain",
+      "gravity": 375,
+      "ad_id": "5801684045",
+      "last_seen": "2026-12-28"
+    }
+  },
+  "first_seen": "2026-12-25",
+  "last_seen": "2026-12-28",
+  "movimentos": {
+    "lancando": [
+      "5801684045",
+      "5801684611",
+      "5798585374",
+      "5797029072"
+    ],
+    "parado": [
+      "5788436207",
+      "5790378750",
+      "5790375001",
+      "5788437238",
+      "5788435189",
+      "5788437168",
+      "5788437417"
+    ]
+  },
+  "dominios_ligados": [
+    "sonelvia.site"
+  ],
+  "funil": {
+    "status": "lido",
+    "resumo": "https://numbwax.site/ (HTTP 200, curl, 26/12): página em grego «Numbwax», advertorial dos fones ISOtunes FREE 2.0 (Bluetooth que também são protetores auriculares, 139,99 €), com aviso de publicidade. Não estava no master nem nos players. Player novo em hearing: 5 anúncios Outbrain GR C|tinnitus a 0 «ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το αμέσως» (first_seen 25/12). lançando. Nada foi enviado."
+  },
+  "anuncios": [
+    {
+      "ad_id": "5801684045",
+      "network": "Outbrain",
+      "gravity": 375,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "movimento": "lancando",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_nenaghlive_ie_2026_12_28_2b1d40a2.webp"
+    },
+    {
+      "ad_id": "5788436207",
+      "network": "Outbrain",
+      "gravity": 150,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-26",
+      "movimento": "parado",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_nenaghlive_ie_2026_12_25_a7fd894e.webp"
+    },
+    {
+      "ad_id": "5801684611",
+      "network": "Outbrain",
+      "gravity": 137,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-28",
+      "last_seen": "2026-12-28",
+      "movimento": "lancando",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_nenaghlive_ie_2026_12_28_062cfa66.webp"
+    },
+    {
+      "ad_id": "5798585374",
+      "network": "Outbrain",
+      "gravity": 125,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-28",
+      "movimento": "lancando",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_nenaghlive_ie_2026_12_27_31c0de86.webp"
+    },
+    {
+      "ad_id": "5790378750",
+      "network": "Outbrain",
+      "gravity": 75,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "movimento": "parado",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_greece_com_2026_12_25_60c3cf60.webp"
+    },
+    {
+      "ad_id": "5790375001",
+      "network": "Outbrain",
+      "gravity": 50,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "movimento": "parado",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_mamapeinao_gr_2026_12_25_992fb8c0.webp"
+    },
+    {
+      "ad_id": "5797029072",
+      "network": "Outbrain",
+      "gravity": 41,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-27",
+      "last_seen": "2026-12-27",
+      "movimento": "lancando",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_onalert_gr_2026_12_27_d6708ff7.webp"
+    },
+    {
+      "ad_id": "5788437238",
+      "network": "Outbrain",
+      "gravity": 37,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "movimento": "parado",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_dailyecho_co_uk_2026_12_25_5f91a365.webp"
+    },
+    {
+      "ad_id": "5788435189",
+      "network": "Outbrain",
+      "gravity": 0,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το αμέσως",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "movimento": "parado",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_nenaghlive_ie_2026_12_25_96bebae0.webp"
+    },
+    {
+      "ad_id": "5788437168",
+      "network": "Outbrain",
+      "gravity": 0,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το αμέσως",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "movimento": "parado",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_dailyecho_co_uk_2026_12_25_ba09bfae.webp"
+    },
+    {
+      "ad_id": "5788437417",
+      "network": "Outbrain",
+      "gravity": 0,
+      "headline": "ΩΡΛ: αν ξυπνάτε τη νύχτα λόγω εμβοών στα αυτιά, κάντε το αμέσως",
+      "first_seen": "2026-12-25",
+      "last_seen": "2026-12-25",
+      "movimento": "parado",
+      "angle_id": "HEAR-OUTRO",
+      "thumbnail_url": "https://appresources.anstrex.com/thumbnails/outbrain_dailyecho_co_uk_2026_12_25_9b6848d9.webp"
+    }
+  ],
+  "diff_desde_ontem": "máx. gravidade 150→375; n anúncios agora 11."
+}
