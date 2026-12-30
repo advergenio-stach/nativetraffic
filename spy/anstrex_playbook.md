@@ -569,3 +569,12 @@
 - **Filtro de nicho:** excluídos buzzday.info (moedas) e tiemposur.com.ar («falta de audiencia», política AR) em hearing; sobiologia.com.br ×2 («impulso nervoso») em neuropathy. Correção de falso negativo: adicionado «varikoias|βαρηκο» em HEAR_KEEP_RE para manter eidikosvarikoias.gr (5801351159, headline grega truncada em «με απώλε&»); master/players restaurados dos snapshots de 28/12 e analyze reexecutado.
 - **Lateralização:** pares novos de eidikosvarikoias.gr com herelnd.com (27), trendy-info.jp (3), rrisinsh.com (2) e zeyna.co.il (1) são falsos positivos só por headline entre alfabetos diferentes. Em neuropathy, doutornature.com gerou novos pares reais por imagem (phash 6) com artstampsea.beauty (1) e green-ri.click (1).
 - Canal do agente: branch claude/cool-cori-tak1yt ainda em 2c3382a (25/11), sem spy/. Nenhum pedido a responder.
+
+## Coleta (2026-12-30)
+- Base de comparação: 29/12. Date Range: **2026-11-30 a 2026-12-29** (C ≥ 2026-12-23; F ≥ 2026-12-16). Classes: parado = última vista ≤ 26/12; lançando = first_seen ≥ 23/12. Scripts _1230 gerados dos _1229 com notas_1230/mk.py; snapshots master/players_2026-12-29 conferidos com cmp. Login feito uma vez com o login salvo do cofre, sem código e sem Cloudflare. Analyze com o python3 do sistema.
+- 30/12: hearing 14 visões, 202 linhas (95 únicos; E|tinnitus 7); neuropathy 19 visões, 236 linhas (109 únicos; E|nerve 0; D|nerve 12, 100–241). Três cartões de neuropathy tinham geo extra sem nome (comentários do coletor).
+- **buyhears:** só na linha OUTLIER, 25753 / 3.768.409 (29/12: 24023 / 3.700.493). Fora do master e do top 3.
+- Tetos: tinnitus 524, hearing 1855, neuropathy 1758, nerve 241, numbness/tingling 1973. Iguais ao teto: naturegrove24 Outbrain 5209873242 1855, naturegrove24 Mgid 5283780296 524, green-ri 5109869011 1758, money-for-life.net 5784677121 241, naturacomfort Outbrain 5230043727 1973.
+- **Landers:** 43 de 43; nenhum em branco. health-to.online 403; lipnumb.online 200 (protetores auriculares para músicos, FR); smartgadgetsexperts.com 200 (raiz genérica); mistluckky.site 403.
+- **Filtro de nicho:** hearing sem excluídos; neuropathy excluiu sobiologia.com.br ×2. Correção: «כאבי עצבים» adicionado em NEURO_KEEP_RE (smartgadgetsexperts.com); snapshots de 29/12 restaurados e analyze reexecutado.
+- Canal do agente: claude/cool-cori-tak1yt em 2c3382a (25/11), sem spy/.
