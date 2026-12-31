@@ -1,4 +1,4 @@
-import { platformFromUtm } from "../registry";
+import { PLATFORM_LABEL, platformFromUtm } from "../registry";
 import type { Credentials, DateRange, SpendRow, TestResult } from "../types";
 import { cached, hashKey } from "../cache";
 import { http, num } from "./http";
@@ -59,11 +59,11 @@ export async function test(c: Credentials): Promise<TestResult> {
 }
 
 /** Cached: RedTrack rate-limits hard (429), and the dashboard asks for the same report often. */
-async function report(c: Credentials, range: DateRange, group: string): Promise<Row[]> {
-  return (await cached(hashKey("rt", c.apiKey, range, group), () => reportLive(c, range, group))).value;
+async function report(c: Credentials, range: DateRange, group: string, sourceIds?: string[]): Promise<Row[]> {
+  return (await cached(hashKey("rt", c.apiKey, range, group, sourceIds ?? []), () => reportLive(c, range, group, sourceIds))).value;
 }
 
-async function reportLive(c: Credentials, range: DateRange, group: string): Promise<Row[]> {
+async function reportLive(c: Credentials, range: DateRange, group: string, sourceIds?: string[]): Promise<Row[]> {
   const qs = new URLSearchParams({
     api_key: c.apiKey,
     date_from: range.from,
@@ -71,6 +71,7 @@ async function reportLive(c: Credentials, range: DateRange, group: string): Prom
     group,
     per: "1000",
   });
+  if (sourceIds?.length) qs.set("source_id", sourceIds.join(","));
   const res = await http<Row[] | { items?: Row[]; data?: Row[] }>(`${BASE}/report?${qs}`);
   return Array.isArray(res) ? res : (res.items ?? res.data ?? []);
 }
@@ -196,8 +197,8 @@ export type RtGroup = (typeof RT_GROUPS)[number];
 export type RtRow = { id: string; name: string; clicks: number; lpViews: number; lpClicks: number; ic: number | null; conversions: number; revenue: number; cost: number };
 
 /** The same purchase, revenue and cost fields the rest of the CRM uses. */
-export async function fetchBreakdown(c: Credentials, range: DateRange, group: RtGroup, icField?: string): Promise<RtRow[]> {
-  const rows = await report(c, range, group);
+export async function fetchBreakdown(c: Credentials, range: DateRange, group: RtGroup, icField?: string, sourceIds?: string[]): Promise<RtRow[]> {
+  const rows = await report(c, range, group, sourceIds);
   const k = { cost: chooseKey(rows, COST), revenue: chooseKey(rows, REVENUE), conversions: chooseKey(rows, CONVERSIONS) };
   const ic = detectIc(rows, k.conversions, icField).key;
   const get = (r: Row, key?: string) => (key ? num(r[key]) : 0);
@@ -215,6 +216,25 @@ export async function fetchBreakdown(c: Credentials, range: DateRange, group: Rt
       cost: get(r, k.cost),
     };
   });
+}
+
+export type RtSource = { key: string; name: string; ids: string[] };
+/** Traffic sources with data in the last 90 days, so one that is paused now can still be picked. Accounts of the same platform become one. */
+export async function fetchSources(c: Credentials, today: string): Promise<RtSource[]> {
+  const from = new Date(Date.parse(`${today}T00:00:00Z`) - 89 * 86_400_000).toISOString().slice(0, 10);
+  const out = new Map<string, RtSource>();
+  for (const r of await report(c, { from, to: today }, "source")) {
+    const id = String(r.source_id ?? "");
+    if (!id) continue;
+    const title = String(r.source_title ?? r.source ?? id);
+    const platform = platformFromUtm(title);
+    const known = platform !== "other" && platform !== "untracked";
+    const key = known ? platform : id;
+    const s = out.get(key) ?? { key, name: known ? (PLATFORM_LABEL[platform] ?? title) : title, ids: [] };
+    if (!s.ids.includes(id)) s.ids.push(id);
+    out.set(key, s);
+  }
+  return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export type RtProblem = { critical: boolean; what: string; description: string; since?: string };

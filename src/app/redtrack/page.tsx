@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { RedtrackData } from "@/app/api/redtrack/route";
 import { ConnectKey } from "@/components/ConnectKey";
 import { Chips, DayBars, MirrorHeader, Notice } from "@/components/Mirror";
+import { PlatformLogo } from "@/components/PlatformLogo";
 import { Disconnect, SyncFlow, day } from "@/components/SyncFlow";
 import { int, money, pct } from "@/components/format";
 import type { RtRow } from "@/lib/connectors/redtrack";
@@ -34,24 +35,41 @@ const COLS: [Sort, string][] = [
   ["profit", "Resultado"],
 ];
 const value = (r: RtRow, k: Sort) => (k === "profit" ? r.revenue - r.cost : r[k]);
+const SAVED = "nt:redtrack:source";
 const roas = (revenue: number, cost: number) => (cost ? (revenue / cost).toFixed(2) : "—");
 
 export default function RedtrackPage() {
   const [d, setD] = useState<RedtrackData | null>(null);
   const [preset, setPreset] = useState<Preset>("7d");
   const [group, setGroup] = useState<Group>("campaign");
+  const [source, setSource] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [editing, setEditing] = useState(false);
   const seq = useRef(0);
 
+  useEffect(() => {
+    let s = "";
+    try {
+      s = localStorage.getItem(SAVED) ?? "";
+    } catch {}
+    setSource(s);
+  }, []);
+  const pick = (s: string) => {
+    setSource(s);
+    try {
+      localStorage.setItem(SAVED, s);
+    } catch {}
+  };
+
   const load = useCallback(async (refresh = false) => {
+    if (source === null) return;
     const n = ++seq.current;
     setLoading(true);
     setError("");
     try {
-      const r = await fetch(`/api/redtrack?preset=${preset}&group=${group}${refresh ? "&refresh=1" : ""}`);
+      const r = await fetch(`/api/redtrack?preset=${preset}&group=${group}&source=${encodeURIComponent(source)}${refresh ? "&refresh=1" : ""}`);
       if (!r.ok) throw new Error();
       const j = await r.json();
       if (n === seq.current) setD(j);
@@ -60,7 +78,7 @@ export default function RedtrackPage() {
     } finally {
       if (n === seq.current) setLoading(false);
     }
-  }, [preset, group]);
+  }, [preset, group, source]);
   useEffect(() => {
     load();
   }, [load]);
@@ -90,7 +108,17 @@ export default function RedtrackPage() {
       ) : (
         <>
           {connected && (
-            <div className="mt-6">
+            <div className="mt-6 space-y-3">
+              {d.sources.length > 0 && (
+                <div className="flex flex-wrap gap-1" role="group" aria-label="Fonte de tráfego">
+                  {[{ key: "", name: "Todas as fontes" }, ...d.sources].map((s) => (
+                    <button key={s.key} className={`chip inline-flex items-center gap-2 ${s.key === d.source ? "chip-on" : ""}`} aria-pressed={s.key === d.source} disabled={loading} onClick={() => pick(s.key)}>
+                      {s.key && <PlatformLogo id={s.key} size={18} />}
+                      {s.name}
+                    </button>
+                  ))}
+                </div>
+              )}
               <Chips label="Período" options={PRESETS} value={preset} onChange={setPreset} />
             </div>
           )}
@@ -104,7 +132,7 @@ export default function RedtrackPage() {
             progress={null}
             facts={[
               { label: "Receita", value: has ? money(sum("revenue"), cur) : "—", hint: `${day(d.range.from)} a ${day(d.range.to)}` },
-              { label: "Custo", value: has ? money(sum("cost"), cur) : "—", hint: "O que o RedTrack recebeu das fontes" },
+              { label: "Custo", value: has ? money(sum("cost"), cur) : "—", hint: d.source ? `Só ${d.sources.find((s) => s.key === d.source)?.name}` : "O que o RedTrack recebeu das fontes" },
               { label: "ROAS", value: has ? roas(sum("revenue"), sum("cost")) : "—", hint: "Receita dividida pelo custo" },
               { label: "Compras", value: has ? int(sum("conversions")) : "—", hint: "Contadas pelo RedTrack" },
             ]}
