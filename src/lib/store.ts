@@ -16,6 +16,8 @@ export type Settings = {
   currency: string;
   paymentFeePercent: number;
   paymentFeeFixed: number;
+  /** Voss Checkout's own fee, on top of the processor's, on the orders it creates. */
+  vossFeePercent: number;
   /** Used when Shopify has no unit cost for a variant. */
   defaultCogsPercent: number;
   /** "traffic" = use each platform's API; "redtrack" = use RedTrack cost for everything. */
@@ -211,6 +213,7 @@ const DEFAULT_SETTINGS: Settings = {
   currency: process.env.CURRENCY || "USD",
   paymentFeePercent: 5.9,
   paymentFeeFixed: 0.3,
+  vossFeePercent: 0.5,
   defaultCogsPercent: 18,
   spendSource: "traffic",
   productCosts: {},

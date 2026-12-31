@@ -3,6 +3,8 @@ import type { Order } from "./types";
 
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
+export const viaVoss = (o: Order) => /\bvoss\b/i.test(o.app ?? "");
+
 /** Costs of one order (supplier, shipping, payment fee), the same everywhere: dashboard, campaigns and customers. */
 export function orderCosts(settings: Settings, supplierCosts?: Record<string, SupplierCost>, realFees?: Map<string, number>) {
   const supplierCost = (product: string): number | undefined => {
@@ -29,8 +31,9 @@ export function orderCosts(settings: Settings, supplierCosts?: Record<string, Su
   const productCostFor = (o: Order) => exact(o)?.product ?? sum(o.lines.map(lineCost));
   /** What the processor really kept (Whop) when known, else the fee set in Configurações. */
   const hasRealFee = (o: Order) => !!realFees?.has(o.id);
+  const vossFee = (o: Order) => (viaVoss(o) ? (o.total * (settings.vossFeePercent ?? 0)) / 100 : 0);
   const feeFor = (o: Order) =>
-    hasRealFee(o) ? o.total * realFees!.get(o.id)! : o.total * (settings.paymentFeePercent / 100) + settings.paymentFeeFixed;
+    (hasRealFee(o) ? o.total * realFees!.get(o.id)! : o.total * (settings.paymentFeePercent / 100) + settings.paymentFeeFixed) + vossFee(o);
   const costFor = (o: Order) => productCostFor(o) + shippingFor(o);
   /** What the order leaves to pay for ads: sale − refund − product − shipping − fee. */
   const marginFor = (o: Order) => o.total - o.refunded - costFor(o) - feeFor(o);

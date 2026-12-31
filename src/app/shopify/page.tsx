@@ -258,6 +258,7 @@ export default function ShopifyPage() {
                         <td className="text-muted">{o.country ?? "—"}</td>
                         <td className="text-right">
                           {money(o.total, d.currency, 2)}
+                          {o.original && <div className="text-xs text-faint">{money(o.original.total, o.original.currency, 2)} na loja</div>}
                           {o.refunded > 0 && <div className="text-xs text-bad">−{money(o.refunded, d.currency, 2)} reembolsado</div>}
                         </td>
                       </tr>

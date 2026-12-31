@@ -1,4 +1,5 @@
 import type { CrmOrder, Credentials, DateRange, Order, TestResult } from "../types";
+import { converter, type Convert } from "../fx";
 import { cached, hashKey } from "../cache";
 import { http, num } from "./http";
 
@@ -108,6 +109,8 @@ const ORDER_FIELDS = `
       id
       name
       createdAt
+      currencyCode
+      app { name }
       totalPriceSet { shopMoney { amount } }
       totalRefundedSet { shopMoney { amount } }
       shippingAddress { countryCodeV2 }
@@ -118,7 +121,7 @@ const ORDER_FIELDS = `
           title
           quantity
           originalUnitPriceSet { shopMoney { amount } }
-          variant { inventoryItem { unitCost { amount } } }
+          variant { inventoryItem { unitCost { amount currencyCode } } }
         }
       }`;
 
@@ -136,6 +139,9 @@ type RawOrder = {
   id: string;
   name: string;
   createdAt: string;
+  /** The store's currency when the order was made: it may have changed since. */
+  currencyCode: string;
+  app: { name: string } | null;
   totalPriceSet: { shopMoney: { amount: string } };
   totalRefundedSet: { shopMoney: { amount: string } };
   shippingAddress: { countryCodeV2: string } | null;
@@ -151,7 +157,7 @@ type RawOrder = {
       title: string;
       quantity: number;
       originalUnitPriceSet: { shopMoney: { amount: string } };
-      variant: { inventoryItem: { unitCost: { amount: string } | null } } | null;
+      variant: { inventoryItem: { unitCost: { amount: string; currencyCode: string } | null } } | null;
     }[];
   };
 };
@@ -165,16 +171,30 @@ export function localDay(iso: string, timeZone: string) {
 
 export const UPSELL_TAG = /upsell|aftersell|zipify|ocu|order bump/i;
 
-function toOrder(o: RawOrder, tz: string): Order {
+/** Orders in the CRM's currency, each converted by the rate of its day. */
+async function toOrders<T extends RawOrder>(list: T[], tz: string, currency: string): Promise<{ raw: T; order: Order }[]> {
+  const needs = list.flatMap((o) => {
+    const day = localDay(o.createdAt, tz);
+    return [o.currencyCode, ...o.lineItems.nodes.flatMap((l) => l.variant?.inventoryItem.unitCost?.currencyCode ?? [])].map((c) => ({ currency: c, day }));
+  });
+  const convert = await converter(currency, needs);
+  return list.map((raw) => ({ raw, order: toOrder(raw, tz, currency, convert) }));
+}
+
+function toOrder(o: RawOrder, tz: string, currency: string, convert: Convert): Order {
+  const date = localDay(o.createdAt, tz);
+  const money = (amount?: string, from = o.currencyCode) => convert(num(amount), from, date);
   const visit = o.customerJourneySummary?.lastVisit;
   const utm = visit?.utmParameters;
   return {
     id: o.id,
     name: o.name,
     createdAt: o.createdAt,
-    date: localDay(o.createdAt, tz),
-    total: num(o.totalPriceSet.shopMoney.amount),
-    refunded: num(o.totalRefundedSet.shopMoney.amount),
+    date,
+    total: money(o.totalPriceSet.shopMoney.amount),
+    refunded: money(o.totalRefundedSet.shopMoney.amount),
+    ...(o.currencyCode !== currency && { original: { total: num(o.totalPriceSet.shopMoney.amount), currency: o.currencyCode } }),
+    app: o.app?.name.trim(),
     country: o.shippingAddress?.countryCodeV2,
     utmSource: utm?.source ?? undefined,
     utmCampaign: utm?.campaign ?? undefined,
@@ -184,8 +204,8 @@ function toOrder(o: RawOrder, tz: string): Order {
     lines: o.lineItems.nodes.map((l) => ({
       product: l.title,
       quantity: l.quantity,
-      price: num(l.originalUnitPriceSet.shopMoney.amount),
-      unitCost: num(l.variant?.inventoryItem.unitCost?.amount),
+      price: money(l.originalUnitPriceSet.shopMoney.amount),
+      unitCost: money(l.variant?.inventoryItem.unitCost?.amount, l.variant?.inventoryItem.unitCost?.currencyCode),
     })),
   };
 }
@@ -222,7 +242,7 @@ export async function grantedScopes(c: Credentials): Promise<string[]> {
  */
 export async function eachUpdatedOrders(
   c: Credentials,
-  opts: { since?: string; withCustomer: boolean },
+  opts: { since?: string; withCustomer: boolean; currency: string },
   onPage: (orders: CrmOrder[]) => Promise<void>,
 ): Promise<string> {
   const { shop } = await gql<{ shop: { ianaTimezone: string } }>(c, `{ shop { ianaTimezone } }`);
@@ -261,8 +281,8 @@ query CrmOrders($q: String, $after: String) {
   for (;;) {
     const d = await next();
     await onPage(
-      d.orders.nodes.map((o) => ({
-        ...toOrder(o, tz),
+      (await toOrders(d.orders.nodes, tz, opts.currency)).map(({ raw: o, order }) => ({
+        ...order,
         updatedAt: o.updatedAt,
         cancelled: !!o.cancelledAt,
         gateways: o.paymentGatewayNames ?? [],
@@ -306,12 +326,12 @@ export async function listProducts(c: Credentials): Promise<StoreProduct[]> {
   ).value;
 }
 
-export async function fetchOrders(c: Credentials, range: DateRange): Promise<Order[]> {
-  const key = hashKey("shopify", c.shop, c.clientId ?? "", c.accessToken ?? "", range);
-  return (await cached(key, () => fetchOrdersLive(c, range))).value;
+export async function fetchOrders(c: Credentials, range: DateRange, currency: string): Promise<Order[]> {
+  const key = hashKey("shopify", c.shop, c.clientId ?? "", c.accessToken ?? "", range, currency);
+  return (await cached(key, () => fetchOrdersLive(c, range, currency))).value;
 }
 
-async function fetchOrdersLive(c: Credentials, range: DateRange): Promise<Order[]> {
+async function fetchOrdersLive(c: Credentials, range: DateRange, currency: string): Promise<Order[]> {
   const { shop } = await gql<{ shop: { ianaTimezone: string } }>(c, `{ shop { ianaTimezone } }`);
   const tz = shop.ianaTimezone || "UTC";
   // Widen the UTC window by a day each side, then keep only days inside the range in shop time.
@@ -326,8 +346,7 @@ async function fetchOrdersLive(c: Credentials, range: DateRange): Promise<Order[
   for (let page = 0; page < 200; page++) {
     const d: { orders: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: RawOrder[] } } =
       await gql(c, ORDERS_QUERY, { q, after });
-    for (const o of d.orders.nodes) {
-      const order = toOrder(o, tz);
+    for (const { order } of await toOrders(d.orders.nodes, tz, currency)) {
       if (order.date < range.from || order.date > range.to) continue;
       out.push(order);
     }

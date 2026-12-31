@@ -19,7 +19,7 @@ export type ShopifyStatus = {
   currency: string;
   orders: { count: number; firstDate?: string; lastDate?: string; withCustomer: number };
   days: { date: string; orders: number; revenue: number }[];
-  recent: { id: string; name: string; createdAt: string; total: number; refunded: number; country?: string; product: string; origin: string; originLabel: string }[];
+  recent: { id: string; name: string; createdAt: string; total: number; original?: { total: number; currency: string }; refunded: number; country?: string; product: string; origin: string; originLabel: string }[];
 };
 
 /** ?live=1 → only how far the sync is (asked every second while it runs). */
@@ -79,6 +79,7 @@ export async function GET(req: Request) {
         name: o.name ?? o.id,
         createdAt: o.createdAt,
         total: o.total,
+        original: o.original,
         refunded: o.refunded,
         country: o.country,
         product: o.lines.map((l) => (l.quantity > 1 ? `${l.quantity}× ${l.product}` : l.product)).join(", "),

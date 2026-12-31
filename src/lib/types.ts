@@ -95,8 +95,13 @@ export type Order = {
   name?: string;
   date: string;
   createdAt: string;
+  /** Amounts in the CRM's currency. */
   total: number;
   refunded: number;
+  /** What the store charged, when it sold in another currency. */
+  original?: { total: number; currency: string };
+  /** App that created the order, e.g. "Voss Checkout". */
+  app?: string;
   country?: string;
   utmSource?: string;
   utmCampaign?: string;

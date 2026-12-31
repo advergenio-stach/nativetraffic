@@ -1,7 +1,7 @@
 import "server-only";
 import { shopify } from "./connectors";
 import { isCustomerDenied } from "./connectors/shopify";
-import { db, getConnection, readDoc, writeDoc } from "./store";
+import { db, getConnection, getSettings, readDoc, writeDoc } from "./store";
 import type { CrmOrder } from "./types";
 
 /**
@@ -20,10 +20,12 @@ export type SyncState = {
   timeZone?: string;
   /** Which set of fields the saved orders have; an older one is read again in full. */
   fields?: number;
+  /** Currency the saved orders are in; when it changes in Configurações they are read again. */
+  currency?: string;
 };
 
-/** 2 = with the payment gateway. */
-const FIELDS = 2;
+/** 2 = with the payment gateway; 3 = converted to the CRM's currency, with the app that made the order. */
+const FIELDS = 3;
 const STATE = "crm_sync";
 const FILE = "crm_orders";
 
@@ -115,11 +117,11 @@ async function run(full: boolean): Promise<SyncState | null> {
   const conn = await getConnection("shopify");
   if (!conn) return null;
   const shop = conn.credentials.shop.trim().replace(/^https?:\/\//, "").replace(/\/.*$/, "").toLowerCase();
-  const saved = await syncState();
+  const [saved, { currency }] = await Promise.all([syncState(), getSettings()]);
   const prev: SyncState = saved.shop === shop ? saved : { shop };
   const startedAt = new Date().toISOString();
   // One hour of overlap: Shopify can take a while to list an order that has just changed.
-  const since = prev.cursor && prev.fields === FIELDS && !full ? new Date(Date.parse(prev.cursor) - 3600_000).toISOString() : undefined;
+  const since = prev.cursor && prev.fields === FIELDS && prev.currency === currency && !full ? new Date(Date.parse(prev.cursor) - 3600_000).toISOString() : undefined;
   const save = async (o: CrmOrder[]) => {
     await upsert(shop, o);
     if (live.progress) live.progress = { ...live.progress, read: live.progress.read + o.length, day: o.at(-1)?.date ?? live.progress.day };
@@ -135,14 +137,14 @@ async function run(full: boolean): Promise<SyncState | null> {
       // Permission granted after orders were saved without customers: read everything again.
       const from = prev.customerAccess === false ? undefined : since;
       await begin(from);
-      timeZone = await shopify.eachUpdatedOrders(conn.credentials, { since: from, withCustomer: true }, save);
+      timeZone = await shopify.eachUpdatedOrders(conn.credentials, { since: from, withCustomer: true, currency }, save);
     } catch (e) {
       if (!isCustomerDenied(e)) throw e;
       customerAccess = false;
       await begin(since);
-      timeZone = await shopify.eachUpdatedOrders(conn.credentials, { since, withCustomer: false }, save);
+      timeZone = await shopify.eachUpdatedOrders(conn.credentials, { since, withCustomer: false, currency }, save);
     }
-    const next: SyncState = { shop, cursor: startedAt, lastOkAt: new Date().toISOString(), customerAccess, timeZone, fields: FIELDS };
+    const next: SyncState = { shop, cursor: startedAt, lastOkAt: new Date().toISOString(), customerAccess, timeZone, fields: FIELDS, currency };
     await writeDoc(STATE, next);
     return next;
   } catch (e) {

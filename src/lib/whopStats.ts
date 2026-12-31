@@ -63,7 +63,7 @@ export function matchOrders(payments: WhopPayment[], orders: CrmOrder[]): Map<st
     }
     for (let i = lo; i < candidates.length && candidates[i].t <= t + WINDOW; i++) {
       const { o, t: ot } = candidates[i];
-      if ([p.total, ...p.otherTotals].some((x) => Math.abs(x - o.total) < 0.015)) pairs.push({ p, o, gap: Math.abs(ot - t) });
+      if ([p.total, ...p.otherTotals].some((x) => Math.abs(x - (o.original?.total ?? o.total)) < 0.015)) pairs.push({ p, o, gap: Math.abs(ot - t) });
     }
   }
   pairs.sort((a, b) => a.gap - b.gap);

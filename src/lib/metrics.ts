@@ -8,7 +8,7 @@ import type { Funnel } from "./connectors/shopify";
 import { PLATFORM_LABEL, platformFromOrder } from "./registry";
 import { readSpendBook, recordSpend, spendFromBook } from "./history";
 import { applyManualSpend, listManualSpend } from "./manualSpend";
-import { orderCosts } from "./orderCosts";
+import { orderCosts, viaVoss } from "./orderCosts";
 import { whopFeeRates } from "./whopFees";
 import {
   getSettings,
@@ -81,6 +81,8 @@ export type Metrics = {
     fees: number;
     /** Orders whose fee is the real one (paid through Whop). */
     realFeeOrders: number;
+    /** Orders that also pay Voss Checkout's fee. */
+    vossOrders: number;
     trackedSales: number;
     upsellRate: number;
     cogsEstimated: boolean;
@@ -202,7 +204,7 @@ export async function computeMetrics(range: DateRange): Promise<Metrics> {
     ordersSource = "shopify";
   } else if (shop) {
     try {
-      orders = await shopify.fetchOrders(shop.credentials, range);
+      orders = await shopify.fetchOrders(shop.credentials, range, settings.currency);
       ordersSource = "shopify";
       funnel = await shopify.fetchFunnel(shop.credentials, range).catch(() => null);
     } catch (e) {
@@ -627,6 +629,7 @@ export function aggregate(input: {
       shipping,
       fees,
       realFeeOrders: orders.filter(hasRealFee).length,
+      vossOrders: orders.filter(viaVoss).length,
       trackedSales,
       upsellRate: div(orders.filter((o) => o.hasUpsell).length, orders.length) * 100,
       cogsEstimated,

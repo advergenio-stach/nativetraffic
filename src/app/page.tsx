@@ -477,9 +477,9 @@ export default function Dashboard() {
             />
             <CostRow label="Frete do fornecedor" value={k?.shipping} cur={cur} sub={k && k.shipping ? "Tabela da Wiio em Configurações" : "Configure a tabela de frete em Configurações"} />
             <CostRow label="Taxas de pagamento" value={k?.fees} cur={cur} sub={
-                k?.realFeeOrders
+                (k?.realFeeOrders
                   ? `Taxa real da Whop em ${int(k.realFeeOrders)} de ${int(k.sales)} pedidos`
-                  : "Estimada pela taxa em Configurações"
+                  : "Estimada pela taxa em Configurações") + (k?.vossOrders ? `, mais a taxa da Voss em ${int(k.vossOrders)}` : "")
               } />
             <CostRow label="Reembolsos" value={k?.refunds} cur={cur} sub={k ? pct(k.refundRate, 2) + " da receita" : ""} />
           </div>
