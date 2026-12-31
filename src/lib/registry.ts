@@ -109,14 +109,14 @@ export const PROVIDERS: ProviderDef[] = [
     id: "mediago",
     name: "MediaGo",
     category: "traffic",
-    description: "Gasto diário via Reporting API (token gerado pelo gerente de conta).",
+    description: "Gasto por dia e por campanha. O token vem do gerente de conta.",
+    docsUrl: "https://apidoc.mediago.io",
     color: "#4f6bed",
     initials: "M",
     status: "beta",
     fields: [
-      { key: "apiToken", label: "API token", type: "password" },
-      { key: "accountId", label: "Account ID", optional: true },
-      { key: "baseUrl", label: "Base URL", type: "url", placeholder: "https://api.mediago.io", optional: true },
+      { key: "apiToken", label: "API token", type: "password", help: "Peça ao seu gerente de conta do MediaGo um API token só para o CRM" },
+      { key: "accountId", label: "Account ID", optional: true, help: "Vazio: lê todas as contas do token" },
     ],
   },
   {
