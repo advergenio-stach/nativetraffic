@@ -105,7 +105,7 @@ export default function Estudio() {
                 setPipeline(id);
                 setLike(null);
               }}
-              className={`card card-pad text-left transition-colors ${pipeline === id ? "!border-brand/60" : "hover:!border-[#2c2e3b]"}`}
+              className={`card card-pad text-left transition-colors ${pipeline === id ? "!border-brand/60" : "hover:!border-line2"}`}
             >
               <span className="flex items-center gap-2">
                 {LOGOS[id].map((l) => (
@@ -262,7 +262,7 @@ function AdCard({ ad, onOpen, children }: { ad: StudioAd; onOpen: () => void; ch
       <button className="group relative block w-full" onClick={onOpen} aria-label={`Ver o anúncio de ${ad.product}, ${angleOf(ad)}`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`/api/assets/${ad.assetId}`} alt="" loading="lazy" className="w-full object-cover" style={{ aspectRatio: ratio(ad.format) }} />
-        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-black/70 px-2 py-1 text-xs text-white">
+        <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md on-dark bg-black/70 px-2 py-1 text-xs text-white">
           <Eye size={13} /> Prévia
         </span>
       </button>
@@ -382,7 +382,7 @@ function Composer({ pipeline, connected, like, onClearLike, onCreated }: { pipel
           <Field title="Formato">
             <div className="flex flex-wrap gap-2">
               {p.formats.map((f) => (
-                <button key={f.id} aria-pressed={format === f.id} onClick={() => setFormat(f.id)} className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-left ${format === f.id ? "border-brand/60 bg-brand/10" : "border-line hover:border-[#2c2e3b]"}`}>
+                <button key={f.id} aria-pressed={format === f.id} onClick={() => setFormat(f.id)} className={`flex items-center gap-3 rounded-lg border px-3 py-2 text-left ${format === f.id ? "border-brand/60 bg-brand/10" : "border-line hover:border-line2"}`}>
                   <span aria-hidden className="flex h-7 w-7 items-center justify-center">
                     <span className="max-h-full max-w-full rounded-sm border border-current text-muted" style={{ aspectRatio: ratio(f.id), ...(Number(f.id.split(":")[0]) >= Number(f.id.split(":")[1]) ? { width: 26 } : { height: 26 }) }} />
                   </span>
@@ -401,7 +401,7 @@ function Composer({ pipeline, connected, like, onClearLike, onCreated }: { pipel
           <Field title="Ideias" hint="Escolha uma ou mais">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {p.angles.map((a) => (
-                <button key={a.id} aria-pressed={angles.includes(a.id)} onClick={() => toggle(a.id)} className={`rounded-lg border px-3 py-2.5 text-left ${angles.includes(a.id) ? "border-brand/60 bg-brand/10" : "border-line hover:border-[#2c2e3b]"}`}>
+                <button key={a.id} aria-pressed={angles.includes(a.id)} onClick={() => toggle(a.id)} className={`rounded-lg border px-3 py-2.5 text-left ${angles.includes(a.id) ? "border-brand/60 bg-brand/10" : "border-line hover:border-line2"}`}>
                   <span className="block text-sm text-zinc-100">{a.label}</span>
                   <span className="mt-0.5 block text-xs text-muted">{a.hint}</span>
                 </button>
@@ -540,7 +540,7 @@ function ProductPicker({ store, picked, onPick }: { store: { products: StoreProd
         {store?.products.map((s) => {
           const on = !own && picked?.name === s.title;
           return (
-            <button key={s.id} aria-pressed={on} title={s.title} onClick={() => onPick(fromStore(s))} className={`overflow-hidden rounded-lg border text-left ${on ? "border-brand ring-1 ring-brand" : "border-line hover:border-[#2c2e3b]"}`}>
+            <button key={s.id} aria-pressed={on} title={s.title} onClick={() => onPick(fromStore(s))} className={`overflow-hidden rounded-lg border text-left ${on ? "border-brand ring-1 ring-brand" : "border-line hover:border-line2"}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={small(s.images[0])} alt="" loading="lazy" className="aspect-[4/3] w-full bg-white object-contain" />
               <span className="block truncate px-2 pt-1.5 text-xs text-zinc-200">{s.title}</span>

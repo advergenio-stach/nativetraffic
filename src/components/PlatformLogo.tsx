@@ -51,7 +51,7 @@ export function PlatformLogo({ id, size = 20, fallback, color }: { id: string; s
     );
   }
   return (
-    <span aria-hidden className="flex shrink-0 items-center justify-center overflow-hidden bg-white" style={{ width: size, height: size, borderRadius: radius }}>
+    <span aria-hidden className="logo-tile flex shrink-0 items-center justify-center overflow-hidden bg-white" style={{ width: size, height: size, borderRadius: radius }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={`/logos/${file}`} alt="" className="object-contain" style={{ width: FULL.has(id) ? "100%" : "74%", height: FULL.has(id) ? "100%" : "74%" }} />
     </span>

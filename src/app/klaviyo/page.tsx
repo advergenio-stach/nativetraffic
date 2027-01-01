@@ -123,7 +123,7 @@ export default function KlaviyoPage() {
           ) : (
             <>
               {sales.length > 0 && (
-                <DayBars title="Vendas pela Klaviyo por dia" sub="Pela regra de atribuição da sua conta na Klaviyo" rows={sales} field="attributed" name="Pela Klaviyo" color="#9085e9" tip={(r) => `${money(r.attributed, cur)} de ${money(r.total, cur)} da loja`} />
+                <DayBars title="Vendas pela Klaviyo por dia" sub="Pela regra de atribuição da sua conta na Klaviyo" rows={sales} field="attributed" name="Pela Klaviyo" color="var(--c-revenue)" tip={(r) => `${money(r.attributed, cur)} de ${money(r.total, cur)} da loja`} />
               )}
               {busy && !p ? (
                 <p className="card card-pad mt-4 text-sm text-muted">Lendo os resultados. A Klaviyo aceita 2 consultas por minuto, então a primeira leitura leva alguns minutos. Pode sair desta página.</p>

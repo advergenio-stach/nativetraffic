@@ -516,7 +516,7 @@ export function CreativePicker({
               className={`relative overflow-hidden rounded-lg border text-left ${count(g.image) ? "border-brand" : "border-line"}`}
             >
               <img src={g.image} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />
-              {count(g.image) > 0 && <span className="absolute right-1 top-1 rounded bg-brand px-1.5 text-[10px] font-semibold text-black">{count(g.image)}×</span>}
+              {count(g.image) > 0 && <span className="absolute right-1 top-1 rounded bg-brand px-1.5 text-[10px] font-semibold text-onbrand">{count(g.image)}×</span>}
               <div className="p-2 text-[11px]">
                 <div className="text-faint">{perfLine(g)}</div>
                 <div className="text-faint">{g.ads} anúncio(s)</div>
@@ -749,7 +749,7 @@ export function CampaignHistory({
                 </tr>
                 {open === l.id && (
                   <tr>
-                    <td colSpan={7} className="bg-black/20">
+                    <td colSpan={7} className="bg-sink/20">
                       <ul className="space-y-1 text-xs">
                         {l.steps.map((x, i) => (
                           <li key={i} className={/Falhou|Erro|Não consegui|não enviados/.test(x) ? "text-bad" : "text-muted"}>

@@ -105,7 +105,7 @@ export default function AftersellPage() {
           )}
           {s && (
             <>
-              <DayBars title="Somado por dia" sub="No fuso da loja" rows={s.days} field="added" name="Somado" color="#9085e9" tip={(r) => `${money(r.added, s.currency, 2)} em ${int(r.accepted)} ${r.accepted === 1 ? "pedido" : "pedidos"}`} />
+              <DayBars title="Somado por dia" sub="No fuso da loja" rows={s.days} field="added" name="Somado" color="var(--c-revenue)" tip={(r) => `${money(r.added, s.currency, 2)} em ${int(r.accepted)} ${r.accepted === 1 ? "pedido" : "pedidos"}`} />
               <Recent s={s} />
             </>
           )}

@@ -173,7 +173,7 @@ export default function RedtrackPage() {
                   </ul>
                 </section>
               )}
-              {has && d.days.length > 1 && <DayBars title="Receita por dia" sub="Passe o mouse para ver custo e ROAS" rows={d.days} field="revenue" name="Receita" color="#9085e9" tip={(r) => `${money(r.revenue, cur)} · custo ${money(r.cost, cur)} · ROAS ${roas(r.revenue, r.cost)}`} />}
+              {has && d.days.length > 1 && <DayBars title="Receita por dia" sub="Passe o mouse para ver custo e ROAS" rows={d.days} field="revenue" name="Receita" color="var(--c-revenue)" tip={(r) => `${money(r.revenue, cur)} · custo ${money(r.cost, cur)} · ROAS ${roas(r.revenue, r.cost)}`} />}
               {has && (
                 <section className="mt-10">
                   <div className="mb-4">

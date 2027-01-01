@@ -137,7 +137,7 @@ export default function Dashboard() {
       <header className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
         <div>
           <div className="mb-2 flex items-center gap-2 text-sm text-muted">
-            <span className={`h-2 w-2 rounded-full ring-4 ${loading ? "bg-warn ring-warn/15" : error ? "bg-bad ring-bad/15" : "bg-zinc-100 ring-white/10"}`} />
+            <span className={`h-2 w-2 rounded-full ring-4 ${loading ? "bg-warn ring-warn/15" : error ? "bg-bad ring-bad/15" : "bg-zinc-100 ring-lift/10"}`} />
             {loading
               ? "Atualizando…"
               : updatedAt
@@ -405,7 +405,7 @@ export default function Dashboard() {
                         <span className="text-muted">{pct(share)}</span>
                       </div>
                       <div className="mt-2 h-1.5 rounded-full bg-brand/10">
-                        <div className="h-1.5 rounded-full bg-[#9085e9]" style={{ width: `${Math.min(100, share)}%` }} />
+                        <div className="h-1.5 rounded-full bg-[var(--c-revenue)]" style={{ width: `${Math.min(100, share)}%` }} />
                       </div>
                     </li>
                   );
@@ -519,7 +519,7 @@ export default function Dashboard() {
 
 type Daily = Metrics["daily"][number];
 /** Validated on the card surface for colour-blind viewers. */
-const C = { revenue: "#9085e9", investment: "#d95926", profit: "#199e70" };
+const C = { revenue: "var(--c-revenue)", investment: "var(--c-investment)", profit: "var(--c-profit)" };
 const MONEY = [
   { key: "revenue", label: "Receita", color: C.revenue },
   { key: "investment", label: "Investimento", color: C.investment },
@@ -535,12 +535,12 @@ const OTHER = [
 
 const dayLabel = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
 const TIP = {
-  contentStyle: { background: "#15161e", border: "1px solid #2a2c38", borderRadius: 12, fontSize: 12, boxShadow: "0 12px 32px rgb(0 0 0 / .5)" },
-  itemStyle: { color: "#e4e4e7" },
-  labelStyle: { color: "#a2a4bd", marginBottom: 4 },
-  cursor: { stroke: "#4a4c5e", strokeWidth: 1 },
+  contentStyle: { background: "var(--tip)", border: "1px solid rgb(var(--line2))", borderRadius: 12, fontSize: 12, boxShadow: "0 12px 32px rgb(0 0 0 / calc(var(--shadow) * 0.6))" },
+  itemStyle: { color: "rgb(var(--z200))" },
+  labelStyle: { color: "rgb(var(--muted))", marginBottom: 4 },
+  cursor: { stroke: "rgb(var(--z500))", strokeWidth: 1 },
 };
-const AXIS = { stroke: "#7d7f98", fontSize: 11, tickLine: false, axisLine: false } as const;
+const AXIS = { stroke: "rgb(var(--faint))", fontSize: 11, tickLine: false, axisLine: false } as const;
 
 function PnlChart({ daily, cur, hasSpend, hasOrders }: { daily: Daily[]; cur: string; hasSpend: boolean; hasOrders: boolean }) {
   // A series whose source is not connected would draw a false zero.
@@ -576,7 +576,7 @@ function PnlChart({ daily, cur, hasSpend, hasOrders }: { daily: Daily[]; cur: st
                 onClick={() => toggle(s.key)}
                 className={`flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs transition-colors ${sel ? "border-line bg-panel2 text-zinc-100" : "border-transparent text-faint hover:text-muted"}`}
               >
-                <span className="h-2 w-2 rounded-full" style={{ background: sel ? s.color : "#3a3c4a" }} />
+                <span className="h-2 w-2 rounded-full" style={{ background: sel ? s.color : "rgb(var(--z600))" }} />
                 {s.label}
               </button>
             );
@@ -585,7 +585,7 @@ function PnlChart({ daily, cur, hasSpend, hasOrders }: { daily: Daily[]; cur: st
         <div className="h-72">
           <ResponsiveContainer>
             <AreaChart data={daily} margin={{ left: 0, right: 8, top: 6 }}>
-              <CartesianGrid stroke="#1e2029" vertical={false} />
+              <CartesianGrid stroke="rgb(var(--line))" vertical={false} />
               <XAxis dataKey="date" tickFormatter={dayLabel} minTickGap={24} {...AXIS} />
               <YAxis tickFormatter={(v: number) => compact(v)} width={44} {...AXIS} />
               <Tooltip {...TIP} labelFormatter={dayLabel} formatter={(v: number, name: string) => [money(v, cur), name]} />
@@ -601,7 +601,7 @@ function PnlChart({ daily, cur, hasSpend, hasOrders }: { daily: Daily[]; cur: st
                   fillOpacity={0.08}
                   strokeWidth={2}
                   strokeLinejoin="round"
-                  activeDot={{ r: 4, stroke: "#0d0e13", strokeWidth: 2 }}
+                  activeDot={{ r: 4, stroke: "rgb(var(--panel))", strokeWidth: 2 }}
                 />
               ))}
             </AreaChart>
@@ -618,7 +618,7 @@ function PnlChart({ daily, cur, hasSpend, hasOrders }: { daily: Daily[]; cur: st
                   <XAxis dataKey="date" tickFormatter={dayLabel} interval="preserveStartEnd" minTickGap={60} {...AXIS} />
                   <YAxis tickFormatter={(v: number) => compact(v)} width={34} tickCount={3} {...AXIS} />
                   <Tooltip {...TIP} labelFormatter={dayLabel} formatter={(v: number) => [s.fmt(v, cur), s.label]} />
-                  <Line isAnimationActive={false} type="linear" dataKey={s.key} stroke="#a2a4bd" strokeWidth={2} dot={false} activeDot={{ r: 4, stroke: "#0d0e13", strokeWidth: 2 }} />
+                  <Line isAnimationActive={false} type="linear" dataKey={s.key} stroke="rgb(var(--muted))" strokeWidth={2} dot={false} activeDot={{ r: 4, stroke: "rgb(var(--panel))", strokeWidth: 2 }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>
@@ -694,7 +694,7 @@ function UntrackedSales({ m, cur }: { m: Payload; cur: string }) {
           </tbody>
         </table>
         {!all && m.untracked.length > 5 && (
-          <button className="w-full border-t border-line py-3 text-sm text-brand transition-colors hover:bg-white/[0.02]" onClick={() => setAll(true)}>
+          <button className="w-full border-t border-line py-3 text-sm text-brand transition-colors hover:bg-lift/[0.02]" onClick={() => setAll(true)}>
             Ver {m.untracked.length > 30 ? "as 30 mais recentes" : `todas as ${m.untracked.length}`}
           </button>
         )}
@@ -753,7 +753,7 @@ function UpsellFunnel({ m, cur }: { m: Payload; cur: string }) {
                       </span>
                     </div>
                     <div className="mt-2 h-1.5 rounded-full bg-brand/10">
-                      <div className="h-1.5 rounded-full bg-[#9085e9]" style={{ width: `${Math.min(100, it.rate)}%` }} />
+                      <div className="h-1.5 rounded-full bg-[var(--c-revenue)]" style={{ width: `${Math.min(100, it.rate)}%` }} />
                     </div>
                     <div className="mt-1 text-xs text-faint">
                       {int(it.orders)} de {int(u.frontOrders)} pedidos · {money(it.revenue, cur)} · {pct(it.share)} da receita
@@ -834,12 +834,12 @@ function Hero({
   return (
     <section
       className="card relative overflow-hidden"
-      style={{ backgroundImage: `radial-gradient(280px 200px at 0% 42%, ${color}1f, transparent 70%), linear-gradient(180deg, #101118, #0b0c10)` }}
+      style={{ backgroundImage: `radial-gradient(280px 200px at 0% 42%, color-mix(in srgb, ${color} 12%, transparent), transparent 70%), var(--card)` }}
     >
       <span className="absolute left-0 top-[92px] h-9 w-[3px] rounded-r-full" style={{ background: color }} aria-hidden />
       <div className="px-6 pt-6">
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border" style={{ color, borderColor: `${color}40`, background: `${color}1a` }}>
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border" style={{ color, borderColor: `color-mix(in srgb, ${color} 25%, transparent)`, background: `color-mix(in srgb, ${color} 10%, transparent)` }}>
             <Icon size={20} strokeWidth={1.7} aria-hidden />
           </span>
           <h2 className="text-base font-medium">{label}</h2>
@@ -851,7 +851,7 @@ function Hero({
         </div>
         <div
           className={`mt-5 text-[36px] font-medium leading-none tracking-[-0.03em] ${bad ? "text-bad" : "bg-clip-text text-transparent"}`}
-          style={bad ? undefined : { backgroundImage: "linear-gradient(95deg, #fff 30%, #9a9bb3)" }}
+          style={bad ? undefined : { backgroundImage: "linear-gradient(95deg, var(--ink-fade))" }}
         >
           {value}
         </div>
@@ -870,7 +870,7 @@ function Hero({
               <XAxis dataKey="date" hide />
               <YAxis hide domain={["dataMin", "dataMax"]} />
               <Tooltip {...TIP} labelFormatter={dayLabel} formatter={(v: number) => [money(v, cur), label]} />
-              <Area isAnimationActive={false} type="linear" dataKey={series} baseValue="dataMin" stroke={color} strokeWidth={2} strokeLinejoin="round" fill={`url(#hero-${series})`} activeDot={{ r: 4, stroke: "#0d0e13", strokeWidth: 2 }} />
+              <Area isAnimationActive={false} type="linear" dataKey={series} baseValue="dataMin" stroke={color} strokeWidth={2} strokeLinejoin="round" fill={`url(#hero-${series})`} activeDot={{ r: 4, stroke: "rgb(var(--panel))", strokeWidth: 2 }} />
             </AreaChart>
           </ResponsiveContainer>
         )}
@@ -900,7 +900,7 @@ function Kpi({
   points?: boolean;
 }) {
   return (
-    <div className={card ? "card card-pad" : "bg-[#0c0d12] p-5"}>
+    <div className={card ? "card card-pad" : "bg-panel p-5"}>
       <div className="label">{label}</div>
       <div className="mt-2 flex flex-col items-start gap-1.5">
         <span className={`text-[22px] font-medium leading-tight tracking-tight ${bad ? "text-bad" : ""}`}>{value}</span>

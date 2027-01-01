@@ -61,14 +61,14 @@ export function DayBars<R extends { date: string }>({ title, sub, rows, field, n
       <div className="mt-4 h-52">
         <ResponsiveContainer>
           <BarChart data={rows} margin={{ left: 0, right: 0, top: 6 }}>
-            <CartesianGrid stroke="#1e2029" vertical={false} />
-            <XAxis dataKey="date" tickFormatter={(x: string) => `${x.slice(8, 10)}/${x.slice(5, 7)}`} minTickGap={28} stroke="#7d7f98" fontSize={11} tickLine={false} axisLine={false} />
-            <YAxis width={40} tickFormatter={compact} stroke="#7d7f98" fontSize={11} tickLine={false} axisLine={false} />
+            <CartesianGrid stroke="rgb(var(--line))" vertical={false} />
+            <XAxis dataKey="date" tickFormatter={(x: string) => `${x.slice(8, 10)}/${x.slice(5, 7)}`} minTickGap={28} stroke="rgb(var(--faint))" fontSize={11} tickLine={false} axisLine={false} />
+            <YAxis width={40} tickFormatter={compact} stroke="rgb(var(--faint))" fontSize={11} tickLine={false} axisLine={false} />
             <Tooltip
-              cursor={{ fill: "rgb(255 255 255 / 0.04)" }}
-              contentStyle={{ background: "#15161e", border: "1px solid #2a2c38", borderRadius: 12, fontSize: 12 }}
-              itemStyle={{ color: "#e4e4e7" }}
-              labelStyle={{ color: "#a2a4bd" }}
+              cursor={{ fill: "rgb(var(--lift) / 0.06)" }}
+              contentStyle={{ background: "var(--tip)", border: "1px solid rgb(var(--line2))", borderRadius: 12, fontSize: 12 }}
+              itemStyle={{ color: "rgb(var(--z200))" }}
+              labelStyle={{ color: "rgb(var(--muted))" }}
               labelFormatter={(x: string) => day(x)}
               formatter={(_v, _n, item) => [tip(item.payload as R), name]}
             />

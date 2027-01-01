@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PlatformLogo } from "./PlatformLogo";
 import { CommandMenu } from "./CommandMenu";
+import { ThemeToggle } from "./ThemeToggle";
 import { SECTIONS, isOn, whereAmI, type Leaf } from "./nav";
 
 /** Open alerts of the Sentinela, refreshed when the page changes and every 5 minutes. */
@@ -71,8 +72,8 @@ function NavLink({ item, path, alerts, slim }: { item: Leaf; path: string; alert
       title={slim ? item.label : undefined}
       className={`relative flex h-10 items-center gap-3 rounded-xl border text-sm transition-colors ${slim ? "justify-center" : "px-3"} ${
         on
-          ? "border-white/10 bg-[radial-gradient(120%_160%_at_85%_0%,rgb(255_255_255/0.14),rgb(255_255_255/0.03)_60%)] text-zinc-100"
-          : "border-transparent text-muted hover:bg-white/[0.03] hover:text-zinc-100"
+          ? "border-lift/10 bg-[radial-gradient(120%_160%_at_85%_0%,rgb(var(--lift)/0.14),rgb(var(--lift)/0.03)_60%)] text-zinc-100"
+          : "border-transparent text-muted hover:bg-lift/[0.03] hover:text-zinc-100"
       }`}
     >
       {item.logo ? <PlatformLogo id={item.logo} size={18} /> : <item.icon size={18} strokeWidth={1.6} className="shrink-0" aria-hidden />}
@@ -126,12 +127,13 @@ function NavBody({ path, user, alerts, slim }: { path: string; user: string | nu
           </div>
         ))}
       </nav>
+      <ThemeToggle slim={slim} />
       <button
         type="button"
         onClick={logout}
         title={user ? `Sair de ${user}` : "Sair"}
         aria-label="Sair"
-        className={`mt-3 flex h-10 items-center gap-3 rounded-xl text-sm text-muted transition-colors hover:bg-white/[0.03] hover:text-zinc-100 ${slim ? "justify-center" : "px-3"}`}
+        className={`mt-1 flex h-10 items-center gap-3 rounded-xl text-sm text-muted transition-colors hover:bg-lift/[0.03] hover:text-zinc-100 ${slim ? "justify-center" : "px-3"}`}
       >
         <LogOut size={18} strokeWidth={1.6} aria-hidden />
         {!slim && "Sair"}
@@ -140,7 +142,7 @@ function NavBody({ path, user, alerts, slim }: { path: string; user: string | nu
   );
 }
 
-const iconBtn = "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white/[0.02] text-zinc-300 transition-colors hover:bg-panel2 hover:text-zinc-100";
+const iconBtn = "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-lift/[0.02] text-zinc-300 transition-colors hover:bg-panel2 hover:text-zinc-100";
 
 /** Menu, top bar and page search around every screen except the login. */
 export function Shell({ children }: { children: React.ReactNode }) {
@@ -189,7 +191,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen md:flex">
       <aside
-        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-black/20 py-5 transition-[width] duration-200 md:flex ${slim ? "w-[76px] px-3" : "w-[264px] px-5"}`}
+        className={`sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line bg-sink/20 py-5 transition-[width] duration-200 md:flex ${slim ? "w-[76px] px-3" : "w-[264px] px-5"}`}
       >
         <div className={`mb-5 flex items-center ${slim ? "flex-col gap-4" : "justify-between gap-2"}`}>
           {slim ? <Mark /> : brand}
@@ -236,7 +238,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => setSearch(true)}
             aria-label="Ir para uma página"
-            className="ml-auto flex h-9 items-center gap-2.5 rounded-lg border border-line bg-white/[0.02] px-3 text-sm text-faint transition-colors hover:border-[#2c2e3b] hover:text-zinc-300 md:w-60"
+            className="ml-auto flex h-9 items-center gap-2.5 rounded-lg border border-line bg-lift/[0.02] px-3 text-sm text-faint transition-colors hover:border-line2 hover:text-zinc-300 md:w-60"
           >
             <Search size={16} aria-hidden />
             <span className="hidden md:inline">Ir para…</span>

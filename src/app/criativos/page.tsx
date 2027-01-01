@@ -358,7 +358,7 @@ function Card({
     <div className="card overflow-hidden">
       <div className="relative aspect-[16/9] bg-panel2">
         {image && <img src={image} alt="" className="h-full w-full object-cover" loading="lazy" />}
-        {perf.estimated && <span className="absolute left-2 top-2 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-warn">estimado</span>}
+        {perf.estimated && <span className="absolute left-2 top-2 rounded on-dark bg-black/70 px-1.5 py-0.5 text-[10px] text-warn">estimado</span>}
         <div className="absolute right-2 top-2">
           <ProductSelect value={product} products={products} onChange={onProduct} overlay />
         </div>
@@ -654,7 +654,7 @@ function Library({ variants, products, onChanged }: { variants: CreativeVariant[
               <div className={`w-60 shrink-0 overflow-hidden rounded-xl border border-dashed border-brand/50 ${spy ? "hidden" : ""}`}>
                 <div className="relative">
                   <img src={s.imageUrl} alt="" className="aspect-[16/9] w-full object-cover" />
-                  <span className="absolute right-2 top-2 rounded bg-brand px-1.5 py-0.5 text-[10px] font-semibold text-black">ORIGINAL</span>
+                  <span className="absolute right-2 top-2 rounded bg-brand px-1.5 py-0.5 text-[10px] font-semibold text-onbrand">ORIGINAL</span>
                 </div>
                 <div className="p-3 text-xs">
                   <div className="line-clamp-2">{s.title}</div>
@@ -664,7 +664,7 @@ function Library({ variants, products, onChanged }: { variants: CreativeVariant[
                 <div key={v.id} className="w-64 shrink-0 overflow-hidden rounded-xl border border-line bg-panel">
                   <div className="relative">
                     <img src={`/api/assets/${v.assetId}`} alt="" className="aspect-[16/9] w-full object-cover" loading="lazy" />
-                    <span className="absolute left-2 top-2 rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-accent">
+                    <span className="absolute left-2 top-2 rounded on-dark bg-black/70 px-1.5 py-0.5 text-[10px] text-accent">
                       {STATUS_LABEL[v.status]} · {spy ? `headline ${i + 1}` : `variação ${i + 1}`}
                     </span>
                   </div>
@@ -748,7 +748,7 @@ function ProductSelect({ value, products, onChange, overlay }: { value: string; 
   return (
     <select
       aria-label="Produto"
-      className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${overlay ? "border-black/30 bg-black/70 text-white" : "border-line bg-panel"} ${value ? "" : "text-warn"}`}
+      className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${overlay ? "border-black/30 on-dark bg-black/70 text-white" : "border-line bg-panel"} ${value ? "" : "text-warn"}`}
       value={value}
       onChange={(e) => {
         let p = e.target.value;

@@ -121,7 +121,7 @@ function Card({
       aria-label={`${p.name} — abrir`}
       tabIndex={0}
       className={`flex cursor-pointer gap-3 rounded-xl border bg-panel2/60 p-2.5 text-left transition hover:border-zinc-600 ${
-        over ? "border-brand/60 shadow-[0_-2px_0_0_rgba(169,156,255,0.6)]" : "border-line"
+        over ? "border-brand/60 shadow-[0_-2px_0_0_rgb(var(--brand)/0.6)]" : "border-line"
       } ${dragging ? "opacity-40" : ""}`}
     >
       <Thumb p={p} />

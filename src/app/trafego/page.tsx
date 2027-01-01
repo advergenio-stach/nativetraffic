@@ -313,7 +313,7 @@ export default function Trafego() {
                 </tr>
               )}
               {t && (
-                <tr className="border-t border-line bg-white/[0.02] font-medium">
+                <tr className="border-t border-line bg-lift/[0.02] font-medium">
                   <td className="px-4 py-3">
                     TOTAL <span className="ml-1 text-[11px] font-normal text-faint">{t.campaigns} campanhas</span>
                   </td>
@@ -417,7 +417,7 @@ function Kpi({ label, value, tone, hint }: { label: string; value: string; tone?
 
 function RoasPill({ v, spend }: { v: number; spend: number }) {
   if (!spend) return <span className="text-faint">—</span>;
-  const cls = v >= 2 ? "bg-accent/90 text-black" : v >= 1.4 ? "bg-accent/25 text-accent" : v >= 1 ? "bg-warn/25 text-warn" : "bg-bad/25 text-bad";
+  const cls = v >= 2 ? "bg-accent/90 text-onbrand" : v >= 1.4 ? "bg-accent/25 text-accent" : v >= 1 ? "bg-warn/25 text-warn" : "bg-bad/25 text-bad";
   return <span className={`inline-block min-w-[48px] rounded-full px-2 py-0.5 text-center text-xs font-semibold tabular-nums ${cls}`}>{v.toFixed(2)}</span>;
 }
 
@@ -513,7 +513,7 @@ function Budget({
         {money(budget, cur)}
         {edit}
       </div>
-      <div className="mt-1 h-1 rounded-full bg-white/10">
+      <div className="mt-1 h-1 rounded-full bg-lift/10">
         <div className={`h-1 rounded-full ${pct >= 90 ? "bg-warn" : "bg-brand"}`} style={{ width: `${pct}%` }} />
       </div>
       <div className="text-[10px] text-faint">
@@ -640,7 +640,7 @@ function PlatformRows({
   const running = p.accounts.some((a) => a.campaigns.some((c) => c.active));
   return (
     <>
-      <tr className="cursor-pointer border-b border-line hover:bg-white/[0.02]" onClick={() => toggle(pk)}>
+      <tr className="cursor-pointer border-b border-line hover:bg-lift/[0.02]" onClick={() => toggle(pk)}>
         <td className="px-4 py-3">
           <div className="flex items-center gap-3">
             <span className="w-3 text-muted">{isOpen ? "▾" : "▸"}</span>
@@ -714,7 +714,7 @@ function AccountRows({
   const name = shortAccount(a.label);
   return (
     <>
-      <tr className="cursor-pointer border-b border-line/40 hover:bg-white/[0.02]" onClick={() => toggle(ak)}>
+      <tr className="cursor-pointer border-b border-line/40 hover:bg-lift/[0.02]" onClick={() => toggle(ak)}>
         <td className="py-1.5 pl-10 pr-3" colSpan={single ? cols.length + 1 : 1}>
           <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-faint">
             <span className="w-3">{isOpen ? "▾" : "▸"}</span>
@@ -804,7 +804,7 @@ function CampaignRow({
   );
   return (
     <>
-    <tr className="group border-b border-line/40 bg-white/[0.015] hover:bg-white/[0.03]">
+    <tr className="group border-b border-line/40 bg-lift/[0.015] hover:bg-lift/[0.03]">
       <td className="py-2.5 pl-10 pr-3">
         <div className="flex items-center gap-3">
           {c.editable && c.active !== null ? (
@@ -841,7 +841,7 @@ function CampaignRow({
             )}
           </div>
           <div className="relative ml-auto shrink-0">
-        <button className="rounded px-2 py-1 text-muted opacity-60 hover:bg-white/5 hover:text-zinc-100 group-hover:opacity-100" onClick={() => setMenu((v) => !v)} aria-label="Ações">
+        <button className="rounded px-2 py-1 text-muted opacity-60 hover:bg-lift/5 hover:text-zinc-100 group-hover:opacity-100" onClick={() => setMenu((v) => !v)} aria-label="Ações">
           ⋯
         </button>
         {menu && (
@@ -881,7 +881,7 @@ function CampaignRow({
       />
     </tr>
     {panel && (
-      <tr className="border-b border-line/40 bg-black/20">
+      <tr className="border-b border-line/40 bg-sink/20">
         <td colSpan={cols.length + 1} className="px-4 py-3 pl-14">
           <InsightPanel c={c} kind={panel} rangeQuery={rangeQuery} cur={cur} />
         </td>
@@ -1056,7 +1056,7 @@ function AdStatus({ ad }: { ad: Ad }) {
 
 function MenuItem({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
-    <button className="block w-full rounded-md px-2 py-1.5 text-left hover:bg-white/5" onClick={onClick}>
+    <button className="block w-full rounded-md px-2 py-1.5 text-left hover:bg-lift/5" onClick={onClick}>
       {children}
     </button>
   );

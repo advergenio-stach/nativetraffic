@@ -11,7 +11,7 @@ const MOVES: [string, string, string][] = [
   ["escalando", "Escalando", "bg-accent/20 text-accent"],
   ["volumando", "Volumando", "bg-info/20 text-info"],
   ["lancando", "Lançando", "bg-warn/20 text-warn"],
-  ["testando", "Testando", "bg-violet-500/20 text-violet-300"],
+  ["testando", "Testando", "bg-brand/20 text-brand"],
   ["parado", "Parado", "bg-zinc-700/60 text-zinc-400"],
 ];
 const moveOf = (m: string) => MOVES.find((x) => x[0] === m) ?? [m, m || "—", "bg-zinc-700/60 text-zinc-300"];
@@ -266,12 +266,12 @@ function AdCard({ ad }: { ad: SpyAd }) {
       <div className="relative aspect-[16/9] bg-panel2">
         {ad.thumbnail && <img src={ad.thumbnail} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" />}
         <div className="absolute left-2 top-2 flex gap-1">
-          <span className="rounded bg-black/80">
+          <span className="rounded on-dark bg-black/80">
             <Badge move={ad.movimento} />
           </span>
-          {ad.prioridade && <span className="rounded bg-black/70 px-1.5 py-0.5 text-[10px] text-zinc-200">{ad.prioridade.replace(/_/g, " ")}</span>}
+          {ad.prioridade && <span className="rounded on-dark bg-black/70 px-1.5 py-0.5 text-[10px] text-zinc-200">{ad.prioridade.replace(/_/g, " ")}</span>}
         </div>
-        <span className="absolute right-2 top-2 flex items-center gap-1.5 rounded-md bg-black/70 p-1 pr-1.5 text-[10px] text-zinc-200">
+        <span className="absolute right-2 top-2 flex items-center gap-1.5 rounded-md on-dark bg-black/70 p-1 pr-1.5 text-[10px] text-zinc-200">
           {platformIdOf(ad.network) && <PlatformLogo id={platformIdOf(ad.network)!} size={16} />}
           {ad.network}
         </span>
@@ -380,7 +380,7 @@ function PlayerRow({ p, open, onToggle }: { p: SpyPlayer; open: boolean; onToggl
       </tr>
       {open && (
         <tr>
-          <td colSpan={8} className="bg-black/20">
+          <td colSpan={8} className="bg-sink/20">
             <div className="grid gap-4 py-2 text-xs md:grid-cols-2">
               <div>
                 <div className="label">Headlines</div>
@@ -470,7 +470,7 @@ function Markdown({ text }: { text: string }) {
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-      .replace(/`([^`]+)`/g, '<code class="rounded bg-black/30 px-1">$1</code>');
+      .replace(/`([^`]+)`/g, '<code class="rounded bg-sink/30 px-1">$1</code>');
   const out: string[] = [];
   const lines = text.split("\n");
   for (let i = 0; i < lines.length; i++) {

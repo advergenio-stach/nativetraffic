@@ -51,7 +51,7 @@ export function SyncFlow({
           <div className={`h-px w-full ${line}`} />
           {progress ? (
             [0, 0.6, 1.2].map((delay) => (
-              <span key={delay} className="travel absolute -top-[3.5px] h-2 w-2 rounded-full bg-brand shadow-[0_0_12px_#a99cff]" style={{ animationDelay: `${delay}s` }} />
+              <span key={delay} className="travel absolute -top-[3.5px] h-2 w-2 rounded-full bg-brand shadow-[0_0_12px_rgb(var(--brand))]" style={{ animationDelay: `${delay}s` }} />
             ))
           ) : (
             <span
@@ -90,7 +90,7 @@ export function SyncFlow({
             aria-valuenow={pct}
           >
             <div
-              className={`h-2 rounded-full bg-[#9085e9] transition-[width] duration-500 ${pct === undefined ? "animate-pulse" : ""}`}
+              className={`h-2 rounded-full bg-[var(--c-revenue)] transition-[width] duration-500 ${pct === undefined ? "animate-pulse" : ""}`}
               style={{ width: pct === undefined ? "100%" : `${Math.max(2, pct)}%` }}
             />
           </div>
@@ -122,7 +122,7 @@ export function Facts({ items, className = "" }: { items: Item[]; className?: st
   return (
     <dl className={`grid grid-cols-2 gap-px bg-line lg:grid-cols-4 ${className}`}>
       {items.map((f) => (
-        <div key={f.label} className="bg-[#0c0d12] p-5">
+        <div key={f.label} className="bg-panel p-5">
           <dt className="label">{f.label}</dt>
           <dd className="mt-1.5 text-lg font-medium tracking-tight">{f.value}</dd>
           <dd className="mt-1 text-xs text-faint">{f.hint}</dd>

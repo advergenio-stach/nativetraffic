@@ -224,18 +224,18 @@ export default function WhopPage() {
                   <div className="mt-4 h-52">
                     <ResponsiveContainer>
                       <BarChart data={d.days} margin={{ left: 0, right: 0, top: 6 }}>
-                        <CartesianGrid stroke="#1e2029" vertical={false} />
-                        <XAxis dataKey="date" tickFormatter={(x: string) => day(x).slice(0, 5)} minTickGap={28} stroke="#7d7f98" fontSize={11} tickLine={false} axisLine={false} />
-                        <YAxis width={44} tickFormatter={(v: number) => compact(v)} stroke="#7d7f98" fontSize={11} tickLine={false} axisLine={false} />
+                        <CartesianGrid stroke="rgb(var(--line))" vertical={false} />
+                        <XAxis dataKey="date" tickFormatter={(x: string) => day(x).slice(0, 5)} minTickGap={28} stroke="rgb(var(--faint))" fontSize={11} tickLine={false} axisLine={false} />
+                        <YAxis width={44} tickFormatter={(v: number) => compact(v)} stroke="rgb(var(--faint))" fontSize={11} tickLine={false} axisLine={false} />
                         <Tooltip
-                          cursor={{ fill: "rgb(255 255 255 / 0.04)" }}
-                          contentStyle={{ background: "#15161e", border: "1px solid #2a2c38", borderRadius: 12, fontSize: 12 }}
-                          itemStyle={{ color: "#e4e4e7" }}
-                          labelStyle={{ color: "#a2a4bd" }}
+                          cursor={{ fill: "rgb(var(--lift) / 0.06)" }}
+                          contentStyle={{ background: "var(--tip)", border: "1px solid rgb(var(--line2))", borderRadius: 12, fontSize: 12 }}
+                          itemStyle={{ color: "rgb(var(--z200))" }}
+                          labelStyle={{ color: "rgb(var(--muted))" }}
                           labelFormatter={(x: string) => day(x)}
                           formatter={(v: number, _n, item) => [`${money(v, cur, 2)} · ${int(item.payload.payments)} pagamentos`, "Recebido"]}
                         />
-                        <Bar dataKey="received" fill="#9085e9" radius={[4, 4, 0, 0]} maxBarSize={22} isAnimationActive={false} />
+                        <Bar dataKey="received" fill="var(--c-revenue)" radius={[4, 4, 0, 0]} maxBarSize={22} isAnimationActive={false} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
