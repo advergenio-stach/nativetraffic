@@ -5,7 +5,7 @@ import { Shell } from "@/components/Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "nativetraffic",
+  title: "crm-rail",
   description: "Shopify, fontes de tráfego e RedTrack em um só painel",
 };
 

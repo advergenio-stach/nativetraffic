@@ -182,7 +182,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="flex min-w-0 items-center gap-3">
       <Mark />
       <div className="min-w-0">
-        <div className="text-[15px] font-medium leading-tight">nativetraffic</div>
+        <div className="text-[15px] font-medium leading-tight">crm-rail</div>
         <div className="text-xs text-faint">CRM de tráfego</div>
       </div>
     </div>
