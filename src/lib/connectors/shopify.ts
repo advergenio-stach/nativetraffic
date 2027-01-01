@@ -37,7 +37,7 @@ async function accessToken(c: Credentials): Promise<string> {
       }),
     },
   ).catch((e: Error) => {
-    if (/shop_not_permitted/.test(e.message)) {
+    if (/shop_not_permitted|app_not_installed/.test(e.message)) {
       throw new Error(
         "Falta um passo: clique em \"Autorizar na Shopify\" e aprove o app na tela da loja.",
       );
@@ -51,33 +51,50 @@ async function accessToken(c: Credentials): Promise<string> {
   return res.access_token;
 }
 
+/** On globalThis: routes and the background job are bundled apart, and two renewals at once would void each other. */
+const renewing = ((globalThis as unknown as { __ntShopifyRenew?: Map<string, Promise<string>> }).__ntShopifyRenew ??= new Map());
+
 /** Renews an expiring offline token from the install flow and persists it. */
-async function refreshAccessToken(c: Credentials): Promise<string> {
-  const cached = tokenCache.get(c.refreshToken);
-  if (cached && cached.expires > Date.now()) return cached.token;
+function refreshAccessToken(c: Credentials): Promise<string> {
+  const key = `${shopDomain(c)}:${c.clientId}`;
+  let p = renewing.get(key);
+  if (!p) {
+    p = renew(c).finally(() => renewing.delete(key));
+    renewing.set(key, p);
+  }
+  return p;
+}
+
+async function renew(c: Credentials): Promise<string> {
+  const { getConnection, saveConnection } = await import("../store");
+  const same = (x?: Credentials) => !!x?.refreshToken && x.clientId === c.clientId && shopDomain(x) === shopDomain(c);
+  // A long import keeps old credentials in hand; the saved ones may have been renewed since.
+  const saved = (await getConnection("shopify"))?.credentials;
+  const cur = saved && same(saved) ? saved : c;
+  if (cur.accessToken && Number(cur.tokenExpiresAt || 0) - 300_000 > Date.now()) return cur.accessToken;
   const res = await http<{ access_token: string; expires_in?: number; refresh_token?: string }>(
     `https://${shopDomain(c)}/admin/oauth/access_token`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        client_id: c.clientId,
-        client_secret: c.clientSecret,
+        client_id: cur.clientId,
+        client_secret: cur.clientSecret,
         grant_type: "refresh_token",
-        refresh_token: c.refreshToken,
+        refresh_token: cur.refreshToken,
       }),
     },
-  );
-  const expires = Date.now() + (res.expires_in ?? 3600) * 1000;
-  tokenCache.set(c.refreshToken, { token: res.access_token, expires: expires - 300_000 });
-  const { getConnection, saveConnection } = await import("../store");
+  ).catch((e: Error) => {
+    if (/invalid_grant/.test(e.message)) throw new Error('O acesso à loja venceu. Clique em "Autorizar na Shopify" de novo.');
+    throw e;
+  });
   const conn = await getConnection("shopify");
-  if (conn) {
+  if (conn && same(conn.credentials)) {
     conn.credentials = {
       ...conn.credentials,
       accessToken: res.access_token,
-      refreshToken: res.refresh_token ?? conn.credentials.refreshToken,
-      tokenExpiresAt: String(expires),
+      refreshToken: res.refresh_token ?? cur.refreshToken,
+      tokenExpiresAt: String(Date.now() + (res.expires_in ?? 3600) * 1000),
     };
     await saveConnection(conn);
   }

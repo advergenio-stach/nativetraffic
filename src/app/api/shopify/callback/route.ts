@@ -4,6 +4,7 @@ import { syncOrders } from "@/lib/crmOrders";
 import {
   STATE_COOKIE,
   type TokenResponse,
+  baseUrl,
   isValidShop,
   normalizeShop,
   verifyCallbackHmac,
@@ -13,7 +14,7 @@ import { getConnection, saveConnection } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 function back(req: Request, status: string, detail?: string) {
-  const u = new URL("/shopify", req.url);
+  const u = new URL("/shopify", baseUrl(req));
   u.searchParams.set("status", status);
   if (detail) u.searchParams.set("detail", detail.slice(0, 300));
   const res = NextResponse.redirect(u);
@@ -48,7 +49,8 @@ export async function GET(req: Request) {
     r = await fetch(`https://${shop}/admin/oauth/access_token`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ client_id: c.clientId, client_secret: c.clientSecret, code }),
+      // Apps created since 2026-12-01 only get access with a token that expires and is renewed.
+      body: JSON.stringify({ client_id: c.clientId, client_secret: c.clientSecret, code, expiring: 1 }),
       cache: "no-store",
     });
     text = await r.text();
