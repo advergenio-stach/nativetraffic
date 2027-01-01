@@ -2,7 +2,7 @@
 import { ChevronLeft, ChevronRight, House, LogOut, Menu, Search, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 import { PlatformLogo } from "./PlatformLogo";
 import { CommandMenu } from "./CommandMenu";
 import { SECTIONS, isOn, whereAmI, type Leaf } from "./nav";
@@ -46,18 +46,16 @@ const firstName = (u: string) => {
   return n[0].toUpperCase() + n.slice(1);
 };
 
+/** Preven MD's star on the brand green. Same drawing as src/app/icon.svg. */
 export function Mark({ size = 30 }: { size?: number }) {
-  // One id per copy: a gradient defined inside a hidden menu does not paint the visible one.
-  const id = useId();
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#f4f2ff" />
-          <stop offset="1" stopColor="#7f74cf" />
-        </linearGradient>
-      </defs>
-      <path d="M4 26V9.5A3.5 3.5 0 0110.2 7.3L20 19V6h8v16.5a3.5 3.5 0 01-6.2 2.2L12 13v13z" fill={`url(#${id})`} />
+    <svg width={size} height={size} viewBox="0 0 32 32" className="shrink-0" aria-hidden>
+      <rect width="32" height="32" rx="7" fill="#245c53" />
+      <path
+        fill="#fff"
+        fillRule="evenodd"
+        d="M12.09 4.00L14.28 4.00L16.00 9.86L17.72 4.00L19.91 4.00L19.91 10.98L25.13 10.98L25.13 13.60L20.67 16.00L25.13 18.40L25.13 21.02L19.91 21.02L19.91 28.00L17.72 28.00L16.00 22.14L14.28 28.00L12.09 28.00L12.09 21.02L6.87 21.02L6.87 18.40L11.33 16.00L6.87 13.60L6.87 10.98L12.09 10.98zM13.56 6.99L15.39 12.83L16.61 12.83L18.44 6.99L18.44 12.72L22.66 12.72L18.44 15.08L18.44 16.92L22.66 19.28L18.44 19.28L18.44 25.01L16.61 19.17L15.39 19.17L13.56 25.01L13.56 19.28L9.34 19.28L13.56 16.92L13.56 15.08L9.34 12.72L13.56 12.72z"
+      />
     </svg>
   );
 }
@@ -182,7 +180,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="flex min-w-0 items-center gap-3">
       <Mark />
       <div className="min-w-0">
-        <div className="text-[15px] font-medium leading-tight">crm-rail</div>
+        <div className="text-[15px] font-medium leading-tight">Preven Hub</div>
         <div className="text-xs text-faint">CRM de tráfego</div>
       </div>
     </div>

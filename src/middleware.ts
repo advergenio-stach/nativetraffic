@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { AGENT_BLOCKED, COOKIE, agentAccess, authRequired, readSession } from "@/lib/auth";
 
-const PUBLIC = [/^\/login/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/health/, /^\/api\/assets\/[a-f0-9]{32}$/];
+const PUBLIC = [/^\/login/, /^\/api\/auth\//, /^\/api\/webhooks\//, /^\/api\/health/, /^\/(icon\.svg|apple-icon\.png|manifest\.webmanifest|icons\/app-(192|512)\.png)$/, /^\/api\/assets\/[a-f0-9]{32}$/];
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

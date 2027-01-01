@@ -42,7 +42,7 @@ function LoginForm() {
     <form onSubmit={submit} className="card w-full max-w-sm space-y-5 p-8">
       <div>
         <Mark size={36} />
-        <h1 className="page-title mt-5">crm-rail</h1>
+        <h1 className="page-title mt-5">Preven Hub</h1>
         <p className="mt-1 text-sm text-muted">Entre para ver o painel.</p>
       </div>
       <label className="block">

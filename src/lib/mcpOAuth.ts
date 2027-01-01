@@ -57,7 +57,7 @@ export async function startLogin(id: string, redirect: string): Promise<{ url: s
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
-      client_name: "crm-rail",
+      client_name: "Preven Hub",
       redirect_uris: [redirect],
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],

@@ -5,8 +5,9 @@ import { Shell } from "@/components/Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "crm-rail",
+  title: "Preven Hub",
   description: "Shopify, fontes de tráfego e RedTrack em um só painel",
+  appleWebApp: { capable: true, title: "Preven Hub", statusBarStyle: "black" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
