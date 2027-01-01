@@ -1,5 +1,4 @@
 "use client";
-import { Mark } from "@/components/Shell";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
@@ -41,7 +40,7 @@ function LoginForm() {
   return (
     <form onSubmit={submit} className="card w-full max-w-sm space-y-5 p-8">
       <div>
-        <Mark size={36} />
+        <img src="/icons/app-192.png" alt="" width={64} height={64} className="rounded-[14px]" />
         <h1 className="page-title mt-5">Preven Hub</h1>
         <p className="mt-1 text-sm text-muted">Entre para ver o painel.</p>
       </div>
