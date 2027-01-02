@@ -244,6 +244,8 @@ export async function computeTraffic(range: DateRange): Promise<TrafficReport> {
     if (c.campaign === "(sem campanha)") continue;
     const b = bucket(rtKey(c.campaign), c.campaign, c.platform);
     b.shop = c;
+    // The campaign report may not say the source; the order's click does.
+    if (b.platform === "other" || b.platform === "untracked") b.platform = c.platform;
     b.name = c.campaign;
   }
   // 3) Source campaigns: manual link > RedTrack id in the ad URL > same code/name > own row.

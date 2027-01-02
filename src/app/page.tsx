@@ -287,7 +287,7 @@ export default function Dashboard() {
         <div className="card mt-4 grid grid-cols-2 gap-px overflow-hidden bg-line md:grid-cols-3 xl:grid-cols-6">
           <Kpi label="ROAS" value={k && full ? `${k.roas.toFixed(2)}x` : "—"} hint={spendOk ? "Receita ÷ investimento" : noSpend} change={full ? ch(k?.roas, p?.roas) : undefined} />
           <Kpi label="Margem" value={k && full ? pct(k.margin) : "—"} hint={spendOk ? "Lucro ÷ receita" : noSpend} bad={!!k && k.margin < 0} change={full ? ch(k?.margin, p?.margin) : undefined} points />
-          <Kpi label="CPA real" value={k && full ? money(k.cpa, cur, 2) : "—"} hint={!spendOk ? noSpend : k ? `${int(k.trackedSales)} vendas com UTM` : ""} change={full ? ch(k?.cpa, p?.cpa) : undefined} invert />
+          <Kpi label="CPA real" value={k && full ? money(k.cpa, cur, 2) : "—"} hint={!spendOk ? noSpend : k ? `${int(k.trackedSales)} de ${int(k.sales)} vendas com origem` : ""} change={full ? ch(k?.cpa, p?.cpa) : undefined} invert />
           <Kpi label="Ticket médio" value={k && ordersOk ? money(k.aov, cur, 2) : "—"} hint="Valor por pedido" change={ordersOk ? ch(k?.aov, p?.aov) : undefined} />
           <Kpi label="Upsell" value={k && ordersOk && m ? pct(m.upsell.anyRate) : "—"} hint="Pedidos com produto extra" change={ordersOk && m?.previous ? ch(m.upsell.anyRate, m.previous.upsell.anyRate) : undefined} points />
           <Kpi label="Reembolsos" value={k ? pct(k.refundRate, 2) : "—"} hint={k ? money(k.refunds, cur) : ""} bad={!!k && k.refundRate > 5} change={ch(k?.refundRate, p?.refundRate)} invert points />

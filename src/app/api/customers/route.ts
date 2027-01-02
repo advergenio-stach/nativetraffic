@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { withClickOrigin } from "@/lib/clickOrigin";
 import { listCrmOrders, syncOrders, syncState } from "@/lib/crmOrders";
 import { buildCustomers, byOrigin, summarize } from "@/lib/customers";
 import { orderCosts } from "@/lib/orderCosts";
@@ -13,7 +14,8 @@ const PAGE = 50;
 /** ?q=<order, product, campaign or country>&origin=<platform>&repeat=1&sort=recent|margin|orders&page=0 */
 export async function GET(req: Request) {
   const p = new URL(req.url).searchParams;
-  const [orders, settings, costs, sync, fees] = await Promise.all([listCrmOrders(), getSettings(), getSupplierCosts(), syncState(), whopFeeRates()]);
+  const [saved, settings, costs, sync, fees] = await Promise.all([listCrmOrders(), getSettings(), getSupplierCosts(), syncState(), whopFeeRates()]);
+  const orders = await withClickOrigin(saved);
   const all = buildCustomers(orders, orderCosts(settings, costs, fees).marginFor);
 
   const q = (p.get("q") ?? "").trim().toLowerCase();

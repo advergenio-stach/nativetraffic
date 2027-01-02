@@ -107,6 +107,8 @@ export type Order = {
   utmCampaign?: string;
   /** Last-visit referrer, e.g. "https://nowhealthy.site/". */
   referrer?: string;
+  /** RedTrack's id of the ad click, when the order carries it. */
+  clickId?: string;
   isSubscription?: boolean;
   /** Bought a post-purchase / order-bump upsell (tag set by Zipify OCU, AfterSell…). */
   hasUpsell?: boolean;

@@ -132,6 +132,7 @@ const ORDER_FIELDS = `
       totalRefundedSet { shopMoney { amount } }
       shippingAddress { countryCodeV2 }
       tags
+      customAttributes { key value }
       customerJourneySummary { lastVisit { source utmParameters { source campaign } } }
       lineItems(first: 30) {
         nodes {
@@ -163,6 +164,7 @@ type RawOrder = {
   totalRefundedSet: { shopMoney: { amount: string } };
   shippingAddress: { countryCodeV2: string } | null;
   tags: string[];
+  customAttributes: { key: string; value: string | null }[];
   customerJourneySummary: {
     lastVisit: {
       source: string | null;
@@ -187,6 +189,10 @@ export function localDay(iso: string, timeZone: string) {
 }
 
 export const UPSELL_TAG = /upsell|aftersell|zipify|ocu|order bump/i;
+
+/** RedTrack's click id, saved in the cart by the store's page and passed on by Voss Checkout. */
+const clickIdOf = (attrs: RawOrder["customAttributes"]) =>
+  attrs.find((a) => /^(clickid|rtkcid)$/i.test(a.key) && /^[a-f0-9]{24}$/i.test(a.value ?? ""))?.value?.toLowerCase();
 
 /** Orders in the CRM's currency, each converted by the rate of its day. */
 async function toOrders<T extends RawOrder>(list: T[], tz: string, currency: string): Promise<{ raw: T; order: Order }[]> {
@@ -216,6 +222,7 @@ function toOrder(o: RawOrder, tz: string, currency: string, convert: Convert): O
     utmSource: utm?.source ?? undefined,
     utmCampaign: utm?.campaign ?? undefined,
     referrer: visit?.source ?? undefined,
+    clickId: clickIdOf(o.customAttributes),
     isSubscription: o.tags.some((t) => /subscription|recurring|kaching/i.test(t)),
     hasUpsell: o.tags.some((t) => UPSELL_TAG.test(t)),
     lines: o.lineItems.nodes.map((l) => ({

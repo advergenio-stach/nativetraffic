@@ -326,7 +326,7 @@ function Setup({ d, onSaved, onError, onSync }: { d: ShopifyStatus; onSaved: () 
   const [back, setBack] = useState(false);
   const step = saved && !back ? 2 : 1;
   return (
-    <ol className="mt-4 grid items-start gap-4 lg:grid-cols-3">
+    <ol className="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
       <Step n={1} step={step} title="Dados do app">
         {step === 1 ? (
           <>

@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs";
 import { TRAFFIC_CONNECTORS, redtrack, shopify } from "./connectors";
 import { eachDay } from "./connectors/http";
 import { cached, friendlyError, hashKey } from "./cache";
+import { withClickOrigin } from "./clickOrigin";
 import { demoData } from "./demo";
 import type { Funnel } from "./connectors/shopify";
 import { PLATFORM_LABEL, platformFromOrder } from "./registry";
@@ -294,6 +295,8 @@ export async function computeMetrics(range: DateRange): Promise<Metrics> {
     }
   }
 
+  orders = await withClickOrigin(orders);
+
   const demo = ordersSource === "demo" && spendSources.length === 0;
   if (demo) {
     const d = demoData(range);
@@ -349,6 +352,10 @@ export function aggregate(input: {
   const platformOf = (o: Order) => (o.isSubscription ? "subscription" : platformFromOrder(o));
   const isTracked = (p: string) => !["untracked", "subscription", "other"].includes(p);
 
+  // Cost per sale counts every new sale, renewals aside: the source is often missing (cookies refused), and dividing
+  // all the spend by the few sales with a known source would inflate it.
+  const newSales = (os: Order[]) => os.filter((o) => platformOf(o) !== "subscription").length;
+
   const revenue = sum(orders.map((o) => o.total));
   const refunds = sum(orders.map((o) => o.refunded));
   const shipping = sum(orders.map(shippingFor));
@@ -374,7 +381,6 @@ export function aggregate(input: {
     const rtIc = sum(rtRows.filter((r) => r.date === date).map((r) => r.ic ?? 0));
     const checkouts =
       input.funnel?.source === "analytics" ? (fd?.checkouts ?? 0) : rtIc || (input.funnel ? (fd?.checkouts ?? 0) + os.length : 0);
-    const tracked = os.filter((o) => isTracked(platformOf(o))).length;
     return {
       date,
       revenue: rev,
@@ -383,7 +389,7 @@ export function aggregate(input: {
       margin: div(profit, rev) * 100,
       checkouts,
       sales: os.length,
-      cpa: div(inv, tracked || os.length),
+      cpa: div(inv, newSales(os)),
       roas: div(rev, inv),
     };
   });
@@ -622,7 +628,7 @@ export function aggregate(input: {
       roas: div(revenue, investment),
       sales: orders.length,
       aov: div(revenue, orders.length),
-      cpa: div(investment, trackedSales || orders.length),
+      cpa: div(investment, newSales(orders)),
       refunds,
       refundRate: div(refunds, revenue) * 100,
       productCost,

@@ -24,8 +24,8 @@ export type SyncState = {
   currency?: string;
 };
 
-/** 2 = with the payment gateway; 3 = converted to the CRM's currency, with the app that made the order. */
-const FIELDS = 3;
+/** 2 = with the payment gateway; 3 = converted to the CRM's currency, with the app that made the order; 4 = with the click id. */
+const FIELDS = 4;
 const STATE = "crm_sync";
 const FILE = "crm_orders";
 

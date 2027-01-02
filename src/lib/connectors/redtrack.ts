@@ -147,6 +147,18 @@ export async function fetchCampaigns(c: Credentials, range: DateRange, icField?:
   }));
 }
 
+/** Campaign and traffic source of one click; null when RedTrack no longer has it. Nothing else of the visit is kept. */
+export async function fetchClick(c: Credentials, id: string): Promise<{ campaign: string; source: string } | null> {
+  try {
+    const r = await http<{ campaign?: string; source?: string }>(`${BASE}/tracks/${encodeURIComponent(id)}`, { headers: { "X-Auth-Token": c.apiKey }, signal: AbortSignal.timeout(8000) });
+    const click = { campaign: String(r.campaign ?? "").trim(), source: String(r.source ?? "").trim() };
+    return click.campaign || click.source ? click : null;
+  } catch (e) {
+    if (/^404\b/.test((e as Error).message)) return null;
+    throw e;
+  }
+}
+
 export type RtCampaignInfo = { id: string; title: string; status: string; url: string };
 
 /** Finds the click URL in a RedTrack campaign object (field names vary): any http(s) string carrying the campaign id. */
