@@ -17,11 +17,12 @@ const PRESETS = [
   ["custom", "Personalizado"],
 ] as const;
 
-type ColId = "accounts" | "budget" | "spend" | "revenue" | "sales" | "cpa" | "profit" | "roas" | "ic";
+type ColId = "accounts" | "budget" | "spend" | "clicks" | "revenue" | "sales" | "cpa" | "profit" | "roas" | "ic";
 const COLS: { id: ColId; group: string; label: string; w: string }[] = [
   { id: "accounts", group: "", label: "Contas", w: "w-16" },
   { id: "budget", group: "Investimento", label: "Orçamento/dia", w: "w-32" },
   { id: "spend", group: "Investimento", label: "Gasto", w: "w-24" },
+  { id: "clicks", group: "Investimento", label: "Cliques", w: "w-20" },
   { id: "revenue", group: "Resultado", label: "Receita", w: "w-24" },
   { id: "sales", group: "Conversões", label: "Vendas", w: "w-20" },
   { id: "cpa", group: "Eficiência", label: "CPA", w: "w-24" },
@@ -119,7 +120,8 @@ export default function Trafego() {
           const next = new Set<string>();
           for (const p of (j as TrafficTree).platforms) {
             next.add(`p:${p.platform}`);
-            if (p.accounts.length <= 2) p.accounts.forEach((a) => next.add(`a:${a.id}`));
+            // A source's only account is open by default (see AccountRows): its key here would close it.
+            if (p.accounts.length === 2) p.accounts.forEach((a) => next.add(`a:${a.id}`));
           }
           return next;
         });
@@ -141,7 +143,11 @@ export default function Trafego() {
       return n;
     });
   const rangeQuery = new URLSearchParams(preset === "custom" ? { preset, from, to } : { preset }).toString();
-  const cols = COLS.filter((c) => !hidden.includes(c.id) && (c.id !== "ic" || data?.icConfigured));
+  // RedTrack knows neither accounts nor budgets: without a connected source, those columns would be empty.
+  const onlyRedtrack = !!data?.platforms.length && data.platforms.every((p) => p.accounts.every((a) => a.campaigns.every((c) => c.viaRedtrack)));
+  const cols = COLS.filter(
+    (c) => !hidden.includes(c.id) && (c.id !== "ic" || data?.icConfigured) && !(onlyRedtrack && (c.id === "accounts" || c.id === "budget")),
+  );
   const cur = data?.currency ?? "USD";
   const days = data?.days ?? 1;
   const t = data?.totals;
@@ -201,7 +207,7 @@ export default function Trafego() {
               Histórico
             </button>
           </div>
-          <p className="mt-1 text-sm text-muted">Gasto das APIs das fontes, vendas e receita da Shopify, custos reais (Wiio, taxas, reembolsos).</p>
+          <p className="mt-1 text-sm text-muted">Gasto das fontes ou do RedTrack, vendas e receita da Shopify, custos reais (Wiio, taxas, reembolsos).</p>
         </div>
         <div className="flex flex-col gap-2 xl:items-end">
           <div className="flex flex-wrap gap-1 rounded-xl border border-line bg-panel p-1">
@@ -240,7 +246,7 @@ export default function Trafego() {
           <Kpi label="Receita" value={t ? money(t.revenue, cur) : "—"} />
           <Kpi label="Lucro real" value={t ? money(t.profit, cur) : "—"} tone={!t ? undefined : t.profit < 0 ? "bad" : "good"} />
           <Kpi label="ROAS" value={t && t.spend ? `${t.roas.toFixed(2)}x` : "—"} />
-          <Kpi label="CPA real" value={t && t.sales ? money(t.cpa, cur, 2) : "—"} hint={t ? `${int(t.sales)} vendas` : ""} />
+          <Kpi label="CPA real" value={t && t.sales && t.spend ? money(t.cpa, cur, 2) : "—"} hint={!t ? "" : data?.untraced ? `${int(t.sales - data.untraced.sales)} de ${int(t.sales)} vendas com campanha` : `${int(t.sales)} vendas`} />
         </div>
 
         <div className="relative mt-5 flex items-center justify-end gap-2">
@@ -305,6 +311,15 @@ export default function Trafego() {
                   onLink={link}
                 />
               ))}
+              {data?.untraced && (
+                <tr className="border-b border-line/40">
+                  <td className="py-2.5 pl-10 pr-3">
+                    <div className="text-[13px] font-medium text-zinc-100">Vendas sem campanha identificada</div>
+                    <div className="text-[11px] text-faint">Entram no total, mas não no lucro de nenhuma campanha</div>
+                  </td>
+                  <Cells x={data.untraced} cols={cols} cur={cur} days={days} small noAds />
+                </tr>
+              )}
               {data && !data.platforms.length && (
                 <tr>
                   <td colSpan={cols.length + 1} className="py-10 text-center text-muted">
@@ -324,7 +339,7 @@ export default function Trafego() {
           </table>
         </div>
         <p className="mt-2 text-[11px] text-faint">
-          Lucro real = receita − custo do produto e frete (Wiio) − taxas − reembolsos − gasto. Só campanhas das APIs das fontes.
+          Lucro real = receita − custo do produto e frete (Wiio) − taxas − reembolsos − gasto. Fonte sem conexão direta aparece com os números do RedTrack.
           {data?.icConfigured ? " Checkouts = InitiateCheckout do RedTrack." : ""}
           {data?.supplier?.lastUploadAt ? (
             <a href="/settings" className="ml-1 hover:text-zinc-200">
@@ -532,6 +547,7 @@ function Cells({
   small,
   onBudget,
   budgetCaption,
+  noAds,
 }: {
   x: Perf;
   cols: { id: ColId }[];
@@ -541,6 +557,8 @@ function Cells({
   small?: boolean;
   onBudget?: (daily: number) => Promise<string | null>;
   budgetCaption?: string;
+  /** Sales that came from no campaign: nothing was spent or clicked for them, as far as we know. */
+  noAds?: boolean;
 }) {
   const cell = "px-2.5 py-2.5 text-right tabular-nums whitespace-nowrap" + (small ? " text-[13px]" : "");
   return (
@@ -562,7 +580,13 @@ function Cells({
           case "spend":
             return (
               <td key={c.id} className={cell}>
-                {money(x.spend, cur)}
+                {noAds ? "—" : money(x.spend, cur)}
+              </td>
+            );
+          case "clicks":
+            return (
+              <td key={c.id} className={cell}>
+                {noAds ? "—" : int(x.clicks)}
               </td>
             );
           case "revenue":
@@ -581,7 +605,7 @@ function Cells({
           case "cpa":
             return (
               <td key={c.id} className={cell}>
-                {x.sales ? money(x.cpa, cur, 2) : "—"}
+                {x.sales && x.spend ? money(x.cpa, cur, 2) : "—"}
               </td>
             );
           case "profit":
@@ -638,6 +662,7 @@ function PlatformRows({
   const pk = `p:${p.platform}`;
   const isOpen = open.has(pk);
   const running = p.accounts.some((a) => a.campaigns.some((c) => c.active));
+  const noStatus = p.accounts.every((a) => a.campaigns.every((c) => c.viaRedtrack));
   return (
     <>
       <tr className="cursor-pointer border-b border-line hover:bg-lift/[0.02]" onClick={() => toggle(pk)}>
@@ -646,7 +671,9 @@ function PlatformRows({
             <span className="w-3 text-muted">{isOpen ? "▾" : "▸"}</span>
             <PlatformLogo id={p.platform} size={30} fallback={p.label.slice(0, 1)} />
             <span className="font-semibold">{p.label}</span>
-            <span className={`h-1.5 w-1.5 rounded-full ${running ? "bg-accent" : "bg-zinc-600"}`} title={running ? "Com campanhas ativas" : "Nada ativo"} />
+            {!noStatus && (
+              <span className={`h-1.5 w-1.5 rounded-full ${running ? "bg-accent" : "bg-zinc-600"}`} title={running ? "Com campanhas ativas" : "Nada ativo"} />
+            )}
           </div>
         </td>
         <Cells x={p} cols={cols} cur={cur} days={days} count={p.accounts.length} />

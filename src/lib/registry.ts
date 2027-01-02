@@ -385,6 +385,8 @@ export function platformFromUtm(source?: string): string {
   if (s.includes("facebook") || s.includes("meta") || s === "fb" || s === "ig") return "meta";
   // Whole-word source code inside a campaign name ("018 - TB | OmniPro | ADV").
   for (const t of s.split(/[^a-z0-9]+/)) if (SOURCE_CODES[t]) return SOURCE_CODES[t];
+  // "MG" only right after the code ("024 - MG | OmniPro"): elsewhere it can be milligrams.
+  if (/^\s*#?\d{2,5}\s*[-–|_]\s*mg\b/.test(s)) return "mediago";
   return "other";
 }
 

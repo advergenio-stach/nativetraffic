@@ -96,8 +96,9 @@ function closedDays() {
   return { today, back };
 }
 
+/** RedTrack-only campaigns are left out: without status, budget or the sales it missed, "pause it" would be a guess. */
 const campaignsOf = (t: TrafficTree) =>
-  t.platforms.flatMap((p) => p.accounts.flatMap((a) => a.campaigns.map((c) => ({ c, where: `${p.label} · ${a.label}` }))));
+  t.platforms.flatMap((p) => p.accounts.flatMap((a) => a.campaigns.filter((c) => !c.viaRedtrack).map((c) => ({ c, where: `${p.label} · ${a.label}` }))));
 
 async function run() {
   const sync = await syncOrders();

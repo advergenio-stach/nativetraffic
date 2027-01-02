@@ -53,7 +53,7 @@ export type CampaignRow = {
   fees: number;
   /** Orders that took a post-purchase upsell (RedTrack counts each as an extra purchase). */
   upsells: number;
-  /** Revenue from products other than the front-end offer. */
+  /** Revenue from products other than each order's main one. */
   upsellRevenue: number;
 };
 
@@ -430,14 +430,16 @@ export function aggregate(input: {
     .filter((p) => p.orders > 0 || p.spend > 0)
     .sort((a, b) => b.spend - a.spend || b.revenue - a.revenue);
 
-  // Front-end offer = product most orders start with; everything else is upsell/bump.
+  // Front-end offer = product most orders start with. An order without it has its own first product as the main one:
+  // the store sells more than one offer, and only what comes on top of the main product is upsell/bump.
   const firstCount = new Map<string, number>();
   for (const o of orders) {
     const f = o.lines[0]?.product;
     if (f) firstCount.set(f, (firstCount.get(f) ?? 0) + 1);
   }
   const front = [...firstCount.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "";
-  const extraRevenue = (o: Order) => sum(o.lines.filter((l) => l.product !== front).map((l) => l.price * l.quantity));
+  const mainOf = (o: Order) => (o.lines.some((l) => l.product === front) ? front : o.lines[0]?.product);
+  const extraRevenue = (o: Order) => sum(o.lines.filter((l) => l.product !== mainOf(o)).map((l) => l.price * l.quantity));
 
   const campMap = new Map<string, Order[]>();
   for (const o of orders) {
@@ -494,7 +496,7 @@ export function aggregate(input: {
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 
   // ---------- upsell funnel ----------
-  const extrasOf = (o: Order) => [...new Set(o.lines.map((l) => l.product))].filter((p) => p !== front);
+  const extrasOf = (o: Order) => [...new Set(o.lines.map((l) => l.product))].filter((p) => p !== mainOf(o));
   const upItems = new Map<string, { orders: number; revenue: number }>();
   for (const o of orders) {
     for (const p of extrasOf(o)) {
