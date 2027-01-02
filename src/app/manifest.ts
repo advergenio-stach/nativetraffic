@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     short_name: "Preven Hub",
     start_url: "/",
     display: "standalone",
-    background_color: "#08090c",
-    theme_color: "#08090c",
+    background_color: "#04090a",
+    theme_color: "#04090a",
     icons: [192, 512].map((n) => ({ src: `/icons/app-${n}.png`, sizes: `${n}x${n}`, type: "image/png" })),
   };
 }

@@ -5,20 +5,20 @@
 /* Dark is the default. .on-dark keeps the dark set on labels that sit over a picture. */
 :root,
 .on-dark {
-  --bg: 8 9 12;
-  --panel: 13 14 19;
-  --panel2: 21 22 30;
-  --line: 30 32 41;
-  --line2: 44 46 59;
-  --muted: 162 164 189;
-  --faint: 125 127 152;
-  --z100: 244 244 245;
-  --z200: 228 228 231;
-  --z300: 212 212 216;
-  --z400: 161 161 170;
-  --z500: 113 113 122;
-  --z600: 82 82 91;
-  --z700: 63 63 70;
+  --bg: 4 9 10;
+  --panel: 10 18 20;
+  --panel2: 17 30 33;
+  --line: 25 41 44;
+  --line2: 41 64 68;
+  --muted: 158 178 176;
+  --faint: 120 142 140;
+  --z100: 241 246 245;
+  --z200: 224 232 230;
+  --z300: 204 215 213;
+  --z400: 155 172 170;
+  --z500: 107 126 124;
+  --z600: 76 95 94;
+  --z700: 55 73 73;
   --lift: 255 255 255;
   --sink: 0 0 0;
   --brand: 143 211 195;
@@ -28,18 +28,18 @@
   --bad: 248 113 113;
   --info: 126 166 255;
   --shadow: 0.8;
-  --card: linear-gradient(180deg, #101118, #0b0c10);
+  --card: linear-gradient(180deg, #0d181a, #0a1214);
   --card-edge: inset 0 1px 0 rgb(255 255 255 / 0.03);
-  --ink-fade: #fff 35%, #9496ad;
-  --glow: 60 140 124;
-  --btn: #dcf3ec;
-  --btn-hover: #fff;
-  --btn-ink: #0c1a17;
-  --tip: #15161e;
+  --ink-fade: #fff 35%, #8ba8a4;
+  --glow: 28 112 100;
+  --btn: #3df29a;
+  --btn-hover: #7bf7ba;
+  --btn-ink: #04150d;
+  --tip: #112023;
   /* Series checked for colour-blind viewers on the card of each theme. */
   --c-revenue: #3987e5;
   --c-investment: #d95926;
-  --c-profit: #199e70;
+  --c-profit: #3df29a;
 }
 
 [data-theme="light"] {
